@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Life Manager - Schedule & Finance</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f3ff 0%, #dbeafe 50%, #d1fae5 100%);
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles */
+        .header {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            background: linear-gradient(135deg, #9333ea, #3b82f6);
+            padding: 1rem;
+            border-radius: 0.75rem;
+            color: white;
+            font-size: 1.75rem;
+        }
+
+        .logo-text h1 {
+            font-size: 1.875rem;
+            color: #1f2937;
+            margin-bottom: 0.25rem;
+        }
+
+        .logo-text p {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+
+        .current-time {
+            text-align: right;
+        }
+
+        .time-display {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #9333ea, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .time-label {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            border-bottom: 2px solid #e5e7eb;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #6b7280;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tab:hover {
+            color: #374151;
+        }
+
+        .tab.active {
+            color: #9333ea;
+            border-bottom-color: #9333ea;
+        }
+
+        /* Health Scores */
+        .health-scores {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .score-card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+        }
+
+        .score-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .score-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .score-value {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 0.75rem;
+            background: #e5e7eb;
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 9999px;
+            transition: width 0.5s, background-color 0.5s;
+        }
+
+        .progress-green { background: #10b981; }
+        .progress-yellow { background: #f59e0b; }
+        .progress-red { background: #ef4444; }
+
+        /* Content Sections */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        }
+
+        .card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #1f2937;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: #9333ea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #7c3aed;
+        }
+
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .btn-small {
+            padding: 0.5rem;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 0.75rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: #9333ea;
+            box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.1);
+        }
+
+        .form-section {
+            background: #f3f4f6;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Task/Expense Items */
+        .item-list {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .item {
+            padding: 1rem;
+            border-radius: 0.75rem;
+            border: 2px solid;
+            margin-bottom: 0.75rem;
+            transition: all 0.3s;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .item-content {
+            flex: 1;
+        }
+
+        .item-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Priority Colors */
+        .priority-high {
+            background: #fee2e2;
+            color: #991b1b;
+            border-color: #fca5a5;
+        }
+
+        .priority-medium {
+            background: #fef3c7;
+            color: #92400e;
+            border-color: #fcd34d;
+        }
+
+        .priority-low {
+            background: #d1fae5;
+            color: #065f46;
+            border-color: #6ee7b7;
+        }
+
+        .priority-wellness {
+            background: #dbeafe;
+            color: #1e40af;
+            border-color: #93c5fd;
+        }
+
+        /* Category Colors */
+        .category-church {
+            background: #f3e8ff;
+            color: #6b21a8;
+            border-color: #c084fc;
+        }
+
+        .category-business {
+            background: #dbeafe;
+            color: #1e40af;
+            border-color: #93c5fd;
+        }
+
+        .category-personal {
+            background: #d1fae5;
+            color: #065f46;
+            border-color: #6ee7b7;
+        }
+
+        .category-debt {
+            background: #fee2e2;
+            color: #991b1b;
+            border-color: #fca5a5;
+        }
+
+        .category-purchase {
+            background: #fed7aa;
+            color: #9a3412;
+            border-color: #fdba74;
+        }
+
+        .category-family {
+            background: #fce7f3;
+            color: #9f1239;
+            border-color: #f9a8d4;
+        }
+
+        .category-savings {
+            background: #ccfbf1;
+            color: #115e59;
+            border-color: #5eead4;
+        }
+
+        .item-completed {
+            opacity: 0.5;
+            background: #f9fafb !important;
+            border-color: #d1d5db !important;
+        }
+
+        .item-completed .item-title {
+            text-decoration: line-through;
+        }
+
+        .item-overdue {
+            background: #fee2e2 !important;
+            border-color: #fca5a5 !important;
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 1.25rem;
+            border-radius: 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: slideIn 0.5s;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .alert-warning {
+            background: #f59e0b;
+            color: white;
+        }
+
+        /* Budget Overview */
+        .budget-overview {
+            border-top: 1px solid #e5e7eb;
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+
+        .budget-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .budget-label {
+            color: #6b7280;
+        }
+
+        .budget-value {
+            font-weight: bold;
+        }
+
+        .amount-positive {
+            color: #10b981;
+        }
+
+        .amount-negative {
+            color: #ef4444;
+        }
+
+        /* Recommendations */
+        .recommendations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .recommendation-card {
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            border: 2px solid;
+        }
+
+        .rec-urgent {
+            background: #fee2e2;
+            border-color: #fca5a5;
+        }
+
+        .rec-warning {
+            background: #fed7aa;
+            border-color: #fdba74;
+        }
+
+        .rec-success {
+            background: #d1fae5;
+            border-color: #6ee7b7;
+        }
+
+        .rec-info {
+            background: #dbeafe;
+            border-color: #93c5fd;
+        }
+
+        .rec-header {
+            display: flex;
+            align-items: start;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .rec-icon {
+            font-size: 1.5rem;
+        }
+
+        .rec-title {
+            font-weight: bold;
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .rec-description {
+            color: #374151;
+            font-size: 0.875rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .rec-action {
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid #d1d5db;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .rec-action:hover {
+            background: #f9fafb;
+        }
+
+        /* Spending Breakdown */
+        .spending-item {
+            margin-bottom: 1rem;
+        }
+
+        .spending-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .spending-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        .spending-percentage {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-top: 0.25rem;
+        }
+
+        /* Money Habits */
+        .habits-section {
+            background: linear-gradient(135deg, #9333ea, #3b82f6);
+            color: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .habits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .habit-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 0.5rem;
+            padding: 1rem;
+        }
+
+        .habit-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .habit-description {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        /* Utilities */
+        .hidden {
+            display: none !important;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .items-center {
+            align-items: center;
+        }
+
+        .gap-2 {
+            gap: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .current-time {
+                text-align: left;
+            }
+
+            .time-display {
+                font-size: 2rem;
+            }
+
+            .logo-text h1 {
+                font-size: 1.5rem;
+            }
+
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-top">
+                <div class="logo-section">
+                    <div class="logo">🧠</div>
+                    <div class="logo-text">
+                        <h1>AI Life Manager</h1>
+                        <p>Schedule & Finance optimization in one place</p>
+                    </div>
+                </div>
+                <div class="current-time">
+                    <div class="time-display" id="currentTime">00:00</div>
+                    <div class="time-label">Current Time</div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('schedule')">
+                    📅 Schedule
+                </button>
+                <button class="tab" onclick="switchTab('finance')">
+                    💰 Finance
+                </button>
+                <button class="tab" onclick="switchTab('insights')">
+                    📊 AI Insights
+                </button>
+            </div>
+        </div>
+
+        <!-- Health Scores -->
+        <div class="health-scores">
+            <div class="score-card">
+                <div class="score-header">
+                    <div class="score-label">
+                        <span>❤️</span>
+                        <span>Wellness Score</span>
+                    </div>
+                    <div class="score-value" style="color: #9333ea;" id="wellnessScore">75%</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill progress-green" id="wellnessProgress" style="width: 75%"></div>
+                </div>
+            </div>
+
+            <div class="score-card">
+                <div class="score-header">
+                    <div class="score-label">
+                        <span>💼</span>
+                        <span>Financial Health</span>
+                    </div>
+                    <div class="score-value" style="color: #10b981;" id="financialScore">68%</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill progress-yellow" id="financialProgress" style="width: 68%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alerts Container -->
+        <div id="alertsContainer"></div>
+
+        <!-- Schedule Tab -->
+        <div id="scheduleTab" class="tab-content active">
+            <div class="grid grid-3">
+                <!-- Add Task Section -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Your Tasks</h2>
+                        <button class="btn btn-primary btn-small" onclick="toggleForm('taskForm')">
+                            ➕
+                        </button>
+                    </div>
+
+                    <div id="taskForm" class="form-section hidden">
+                        <div class="form-group">
+                            <input type="text" class="form-control" id="taskTitle" placeholder="Task title">
+                        </div>
+                        <div class="form-group">
+                            <select class="form-control" id="taskType">
+                                <option value="flexible">Flexible Time</option>
+                                <option value="fixed">Fixed Time</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="taskTimeGroup" style="display: none;">
+                            <input type="time" class="form-control" id="taskTime">
+                        </div>
+                        <div class="form-group">
+                            <input type="number" class="form-control" id="taskDuration" placeholder="Duration (minutes)" value="30">
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" id="taskLocation" placeholder="Location">
+                        </div>
+                        <div class="form-group">
+                            <select class="form-control" id="taskPriority">
+                                <option value="low">Low Priority</option>
+                                <option value="medium" selected>Medium Priority</option>
+                                <option value="high">High Priority</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;" onclick="addTask()">Add Task</button>
+                    </div>
+
+                    <div id="taskList"></div>
+                </div>
+
+                <!-- Schedule Display -->
+                <div class="card" style="grid-column: span 2;">
+                    <div class="card-header">
+                        <h2 class="card-title">AI-Optimized Schedule</h2>
+                        <button class="btn btn-primary" onclick="scheduleTasksIntelligently()">
+                            🧠 Re-optimize
+                        </button>
+                    </div>
+                    <div id="scheduleList" class="item-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Finance Tab -->
+        <div id="financeTab" class="tab-content">
+            <div class="grid grid-3">
+                <!-- Budget Overview & Add Expense -->
+                <div>
+                    <div class="card" style="margin-bottom: 1.5rem;">
+                        <h3 class="card-title" style="margin-bottom: 1rem;">Budget Overview</h3>
+                        <div class="form-group">
+                            <label style="font-size: 0.875rem; color: #6b7280;">Monthly Income</label>
+                            <input type="number" class="form-control" id="monthlyIncome" value="5000">
+                        </div>
+                        <div class="form-group">
+                            <label style="font-size: 0.875rem; color: #6b7280;">Savings Goal</label>
+                            <input type="number" class="form-control" id="savingsGoal" value="1000">
+                        </div>
+
+                        <div class="budget-overview">
+                            <div class="budget-row">
+                                <span class="budget-label">Total Expenses</span>
+                                <span class="budget-value amount-negative" id="totalExpenses">$0.00</span>
+                            </div>
+                            <div class="budget-row">
+                                <span class="budget-label">Savings Goal</span>
+                                <span class="budget-value" style="color: #3b82f6;" id="savingsDisplay">$1000.00</span>
+                            </div>
+                            <div class="budget-row">
+                                <span class="budget-label">Remaining</span>
+                                <span class="budget-value amount-positive" id="remainingBudget">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Add Expense</h2>
+                            <button class="btn btn-success btn-small" onclick="toggleForm('expenseForm')">
+                                ➕
+                            </button>
+                        </div>
+
+                        <div id="expenseForm" class="form-section hidden">
+                            <div class="form-group">
+                                <input type="text" class="form-control" id="expenseTitle" placeholder="Expense title">
+                            </div>
+                            <div class="form-group">
+                                <input type="number" class="form-control" id="expenseAmount" placeholder="Amount ($)" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <select class="form-control" id="expenseCategory">
+                                    <option value="personal">Personal Needs</option>
+                                    <option value="church">Church/Charity</option>
+                                    <option value="business">Business</option>
+                                    <option value="debt">Debt Payment</option>
+                                    <option value="purchase">Purchase</option>
+                                    <option value="family">Family</option>
+                                    <option value="savings">Savings</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <select class="form-control" id="expensePriority">
+                                    <option value="low">Low Priority</option>
+                                    <option value="medium" selected>Medium Priority</option>
+                                    <option value="high">High Priority</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <input type="date" class="form-control" id="expenseDueDate">
+                            </div>
+                            <div class="form-group">
+                                <select class="form-control" id="expenseRecurring">
+                                    <option value="none">One-time</option>
+                                    <option value="weekly">Weekly</option>
+                                    <option value="monthly">Monthly</option>
+                                    <option value="yearly">Yearly</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-success" style="width: 100%;" onclick="addExpense()">Add Expense</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expense List -->
+                <div class="card" style="grid-column: span 2;">
+                    <div class="card-header">
+                        <h2 class="card-title">Expense List</h2>
+                        <button class="btn btn-success" onclick="organizeExpenses()">
+                            🧠 AI Organize
+                        </button>
+                    </div>
+                    <div id="expenseList" class="item-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Insights Tab -->
+        <div id="insightsTab" class="tab-content">
+            <div class="card">
+                <h2 class="card-title" style="margin-bottom: 1.5rem;">
+                    <span style="display: flex; align-items: center; gap: 0.5rem;">
+                        🧠 AI-Powered Recommendations
+                    </span>
+                </h2>
+                <div id="recommendationsList" class="recommendations-grid"></div>
+            </div>
+
+            <div class="card" style="margin-top: 1.5rem;">
+                <h2 class="card-title" style="margin-bottom: 1.5rem;">Spending by Category</h2>
+                <div id="spendingBreakdown"></div>
+            </div>
+
+            <div class="habits-section">
+                <h2 style="font-size: 1.5rem; font-weight: bold; margin-bottom: 1rem;">💡 Smart Money Habits</h2>
+                <div class="habits-grid">
+                    <div class="habit-card">
+                        <div class="habit-title">50/30/20 Budget Rule</div>
+                        <div class="habit-description">50% needs, 30% wants, 20% savings & debt repayment</div>
+                    </div>
+                    <div class="habit-card">
+                        <div class="habit-title">Emergency Fund</div>
+                        <div class="habit-description">Save 3-6 months of expenses for unexpected situations</div>
+                    </div>
+                    <div class="habit-card">
+                        <div class="habit-title">Pay Yourself First</div>
+                        <div class="habit-description">Set up automatic transfers to savings on payday</div>
+                    </div>
+                    <div class="habit-card">
+                        <div class="habit-title">Track Every Dollar</div>
+                        <div class="habit-description">Awareness is the first step to better spending habits</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State Management
+        let tasks = [
+            { id: 1, title: "Team Meeting", type: "fixed", time: "09:00", duration: 60, location: "Office - Downtown", priority: "high", completed: false },
+            { id: 2, title: "Gym Workout", type: "flexible", duration: 90, location: "Fitness Center - Midtown", priority: "medium", completed: false },
+            { id: 3, title: "Client Presentation", type: "fixed", time: "14:00", duration: 120, location: "Client Office - Uptown", priority: "high", completed: false }
+        ];
+
+        let expenses = [
+            { id: 1, title: "Church Tithe", amount: 500, category: "church", priority: "high", dueDate: "2026-02-21", recurring: "monthly", paid: false },
+            { id: 2, title: "Business License Renewal", amount: 350, category: "business", priority: "high", dueDate: "2026-02-16", recurring: "yearly", paid: false },
+            { id: 3, title: "Groceries", amount: 200, category: "personal", priority: "medium", dueDate: "2026-02-19", recurring: "weekly", paid: false },
+            { id: 4, title: "Credit Card Payment", amount: 850, category: "debt", priority: "high", dueDate: "2026-02-20", recurring: "monthly", paid: false },
+            { id: 5, title: "New Laptop", amount: 1200, category: "purchase", priority: "medium", dueDate: "2026-02-28", recurring: "none", paid: false }
+        ];
+
+        let scheduledTasks = [];
+        let wellnessScore = 75;
+        let financialScore = 68;
+
+        // Category Icons
+        const categoryIcons = {
+            church: '⛪',
+            business: '💼',
+            personal: '🏠',
+            debt: '💳',
+            purchase: '🛒',
+            family: '👨‍👩‍👧‍👦',
+            savings: '🐷'
+        };
+
+        // Initialize
+        function init() {
+            updateClock();
+            setInterval(updateClock, 1000);
+            
+            // Show task type time field when fixed is selected
+            document.getElementById('taskType').addEventListener('change', function() {
+                const timeGroup = document.getElementById('taskTimeGroup');
+                timeGroup.style.display = this.value === 'fixed' ? 'block' : 'none';
+            });
+
+            // Update budget calculations when income/savings change
+            document.getElementById('monthlyIncome').addEventListener('input', updateFinancialHealth);
+            document.getElementById('savingsGoal').addEventListener('input', updateFinancialHealth);
+
+            renderTasks();
+            scheduleTasksIntelligently();
+            renderExpenses();
+            updateFinancialHealth();
+        }
+
+        // Clock
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('currentTime').textContent = `${hours}:${minutes}`;
+            
+            checkForAlerts();
+        }
+
+        // Tab Switching
+        function switchTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            event.target.closest('.tab').classList.add('active');
+
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.getElementById(tabName + 'Tab').classList.add('active');
+
+            if (tabName === 'insights') {
+                renderRecommendations();
+                renderSpendingBreakdown();
+            }
+        }
+
+        // Toggle Forms
+        function toggleForm(formId) {
+            const form = document.getElementById(formId);
+            form.classList.toggle('hidden');
+        }
+
+        // Add Task
+        function addTask() {
+            const title = document.getElementById('taskTitle').value;
+            const type = document.getElementById('taskType').value;
+            const time = document.getElementById('taskTime').value;
+            const duration = parseInt(document.getElementById('taskDuration').value);
+            const location = document.getElementById('taskLocation').value;
+            const priority = document.getElementById('taskPriority').value;
+
+            if (!title) {
+                alert('Please enter a task title');
+                return;
+            }
+
+            const task = {
+                id: Date.now(),
+                title,
+                type,
+                time: type === 'fixed' ? time : '',
+                duration,
+                location,
+                priority,
+                completed: false
+            };
+
+            tasks.push(task);
+            
+            // Reset form
+            document.getElementById('taskTitle').value = '';
+            document.getElementById('taskTime').value = '';
+            document.getElementById('taskDuration').value = '30';
+            document.getElementById('taskLocation').value = '';
+            toggleForm('taskForm');
+
+            renderTasks();
+            scheduleTasksIntelligently();
+        }
+
+        // Render Tasks
+        function renderTasks() {
+            const taskList = document.getElementById('taskList');
+            const incompleteTasks = tasks.filter(t => !t.completed);
+
+            if (incompleteTasks.length === 0) {
+                taskList.innerHTML = '<p style="color: #9ca3af; text-align: center; padding: 2rem;">No tasks yet. Add one to get started!</p>';
+                return;
+            }
+
+            taskList.innerHTML = incompleteTasks.map(task => `
+                <div class="item priority-${task.priority}">
+                    <div class="item-content">
+                        <div class="item-title">${task.title}</div>
+                        <div class="item-meta">
+                            <span>${task.type === 'fixed' ? task.time + ' •' : 'Flexible •'} ${task.duration}min</span>
+                            ${task.location ? `<span>📍 ${task.location}</span>` : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // AI Scheduling Algorithm
+        function scheduleTasksIntelligently() {
+            let scheduled = [];
+            let currentSlot = 8 * 60; // 8:00 AM in minutes
+
+            const fixedTasks = tasks.filter(t => t.type === 'fixed' && !t.completed);
+            const flexibleTasks = tasks.filter(t => t.type === 'flexible' && !t.completed);
+
+            // Add fixed tasks
+            fixedTasks.forEach(task => {
+                const [hours, minutes] = task.time.split(':').map(Number);
+                const startMinutes = hours * 60 + minutes;
+                scheduled.push({
+                    ...task,
+                    scheduledTime: task.time,
+                    startMinutes,
+                    endMinutes: startMinutes + task.duration
+                });
+            });
+
+            scheduled.sort((a, b) => a.startMinutes - b.startMinutes);
+
+            // Score and sort flexible tasks
+            const scoredFlexible = flexibleTasks.map(task => {
+                let score = 0;
+                if (task.priority === 'high') score += 100;
+                if (task.priority === 'medium') score += 50;
+                if (task.priority === 'low') score += 10;
+                return { ...task, score };
+            });
+
+            scoredFlexible.sort((a, b) => b.score - a.score);
+
+            // Insert flexible tasks
+            scoredFlexible.forEach(flexTask => {
+                let bestSlot = null;
+                let bestScore = -1;
+
+                for (let i = 0; i <= scheduled.length; i++) {
+                    const prevTask = i > 0 ? scheduled[i - 1] : null;
+                    const nextTask = i < scheduled.length ? scheduled[i] : null;
+
+                    const slotStart = prevTask ? prevTask.endMinutes + 10 : currentSlot;
+                    const slotEnd = nextTask ? nextTask.startMinutes - 10 : 22 * 60;
+
+                    if (slotEnd - slotStart >= flexTask.duration) {
+                        const slotHour = Math.floor(slotStart / 60);
+                        let energyScore = 0;
+                        if (slotHour >= 9 && slotHour <= 11) energyScore = 20;
+                        if (slotHour >= 14 && slotHour <= 16) energyScore = 15;
+
+                        if (energyScore > bestScore) {
+                            bestScore = energyScore;
+                            bestSlot = { index: i, start: slotStart };
+                        }
+                    }
+                }
+
+                if (bestSlot) {
+                    const hours = Math.floor(bestSlot.start / 60);
+                    const minutes = bestSlot.start % 60;
+                    const scheduledTime = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+
+                    scheduled.splice(bestSlot.index, 0, {
+                        ...flexTask,
+                        scheduledTime,
+                        startMinutes: bestSlot.start,
+                        endMinutes: bestSlot.start + flexTask.duration
+                    });
+                }
+            });
+
+            // Add wellness breaks
+            const withBreaks = [];
+            scheduled.forEach((task, index) => {
+                withBreaks.push(task);
+                const nextTask = scheduled[index + 1];
+                
+                if (nextTask) {
+                    const gap = nextTask.startMinutes - task.endMinutes;
+                    if (gap >= 30 || task.priority === 'high') {
+                        const breakStart = task.endMinutes + 5;
+                        const hours = Math.floor(breakStart / 60);
+                        const minutes = breakStart % 60;
+
+                        withBreaks.push({
+                            id: `break-${task.id}`,
+                            title: gap >= 45 ? "Wellness Break - Short Walk" : "Mental Reset - 5 min breathing",
+                            type: 'wellness',
+                            scheduledTime: `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`,
+                            duration: gap >= 45 ? 20 : 10,
+                            startMinutes: breakStart,
+                            endMinutes: breakStart + (gap >= 45 ? 20 : 10),
+                            priority: 'wellness',
+                            completed: false
+                        });
+                    }
+                }
+            });
+
+            scheduledTasks = withBreaks;
+            renderSchedule();
+            calculateWellnessScore();
+        }
+
+        // Render Schedule
+        function renderSchedule() {
+            const scheduleList = document.getElementById('scheduleList');
+
+            if (scheduledTasks.length === 0) {
+                scheduleList.innerHTML = '<div style="text-align: center; padding: 3rem; color: #9ca3af;"><div style="font-size: 3rem; margin-bottom: 1rem;">📅</div><p>Add tasks to generate your optimized schedule</p></div>';
+                return;
+            }
+
+            scheduleList.innerHTML = scheduledTasks.map(task => {
+                const endTime = formatTime(task.endMinutes);
+                const isCompleted = task.completed;
+
+                return `
+                    <div class="item priority-${task.priority} ${isCompleted ? 'item-completed' : ''}">
+                        <div class="item-header">
+                            <div class="item-content">
+                                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                    <span style="color: #6b7280;">🕐</span>
+                                    <span style="font-weight: bold; font-size: 1.125rem;">${task.scheduledTime} - ${endTime}</span>
+                                </div>
+                                <div class="item-title">${task.title}</div>
+                                <div class="item-meta">
+                                    <span>${task.duration} min</span>
+                                    ${task.location ? `<span>📍 ${task.location}</span>` : ''}
+                                    ${task.type === 'wellness' ? '<span class="badge" style="background: #dbeafe; color: #1e40af;">WELLNESS</span>' : ''}
+                                </div>
+                            </div>
+                            ${!isCompleted && task.type !== 'wellness' ? `
+                                <button class="btn btn-primary btn-small" onclick="toggleTaskComplete(${task.id})">
+                                    ✓
+                                </button>
+                            ` : ''}
+                            ${isCompleted ? '<div style="background: #10b981; color: white; padding: 0.5rem; border-radius: 0.5rem;">✓</div>' : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Toggle Task Complete
+        function toggleTaskComplete(id) {
+            const task = tasks.find(t => t.id === id);
+            if (task) {
+                task.completed = !task.completed;
+                renderTasks();
+                scheduleTasksIntelligently();
+            }
+        }
+
+        // Calculate Wellness Score
+        function calculateWellnessScore() {
+            let score = 100;
+            const workHours = scheduledTasks.filter(t => t.type !== 'wellness').reduce((sum, t) => sum + t.duration, 0) / 60;
+            
+            if (workHours > 10) score -= 20;
+            if (workHours > 12) score -= 20;
+            
+            const breaks = scheduledTasks.filter(t => t.type === 'wellness').length;
+            score += breaks * 5;
+
+            wellnessScore = Math.max(0, Math.min(100, score));
+            updateScoreDisplay('wellness', wellnessScore);
+        }
+
+        // Add Expense
+        function addExpense() {
+            const title = document.getElementById('expenseTitle').value;
+            const amount = parseFloat(document.getElementById('expenseAmount').value);
+            const category = document.getElementById('expenseCategory').value;
+            const priority = document.getElementById('expensePriority').value;
+            const dueDate = document.getElementById('expenseDueDate').value;
+            const recurring = document.getElementById('expenseRecurring').value;
+
+            if (!title || !amount || !dueDate) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            const expense = {
+                id: Date.now(),
+                title,
+                amount,
+                category,
+                priority,
+                dueDate,
+                recurring,
+                paid: false
+            };
+
+            expenses.push(expense);
+
+            // Reset form
+            document.getElementById('expenseTitle').value = '';
+            document.getElementById('expenseAmount').value = '';
+            document.getElementById('expenseDueDate').value = '';
+            toggleForm('expenseForm');
+
+            renderExpenses();
+            updateFinancialHealth();
+        }
+
+        // Organize Expenses
+        function organizeExpenses() {
+            const priorityScore = { high: 3, medium: 2, low: 1 };
+            expenses.sort((a, b) => {
+                const scoreA = priorityScore[a.priority] || 0;
+                const scoreB = priorityScore[b.priority] || 0;
+                if (scoreA !== scoreB) return scoreB - scoreA;
+                return new Date(a.dueDate) - new Date(b.dueDate);
+            });
+            renderExpenses();
+        }
+
+        // Render Expenses
+        function renderExpenses() {
+            const expenseList = document.getElementById('expenseList');
+
+            if (expenses.length === 0) {
+                expenseList.innerHTML = '<div style="text-align: center; padding: 3rem; color: #9ca3af;"><div style="font-size: 3rem; margin-bottom: 1rem;">💰</div><p>Add expenses to track your spending</p></div>';
+                return;
+            }
+
+            expenseList.innerHTML = expenses.map(expense => {
+                const isOverdue = !expense.paid && new Date(expense.dueDate) < new Date();
+                const isPaid = expense.paid;
+
+                return `
+                    <div class="item category-${expense.category} ${isPaid ? 'item-completed' : ''} ${isOverdue ? 'item-overdue' : ''}">
+                        <div class="item-header">
+                            <div class="item-content">
+                                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                    <span>${categoryIcons[expense.category]}</span>
+                                    <span style="font-weight: bold; font-size: 1.5rem;">$${expense.amount.toFixed(2)}</span>
+                                    ${isOverdue ? '<span class="badge" style="background: #ef4444; color: white;">OVERDUE</span>' : ''}
+                                </div>
+                                <div class="item-title">${expense.title}</div>
+                                <div class="item-meta">
+                                    <span class="badge priority-${expense.priority}">${expense.priority.toUpperCase()}</span>
+                                    <span style="text-transform: capitalize;">${expense.category}</span>
+                                    <span>Due: ${new Date(expense.dueDate).toLocaleDateString()}</span>
+                                    ${expense.recurring !== 'none' ? `<span class="badge" style="background: #dbeafe; color: #1e40af;">${expense.recurring.toUpperCase()}</span>` : ''}
+                                </div>
+                            </div>
+                            <button class="btn ${isPaid ? 'btn-success' : 'btn-primary'} btn-small" onclick="toggleExpensePaid(${expense.id})">
+                                ✓
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Toggle Expense Paid
+        function toggleExpensePaid(id) {
+            const expense = expenses.find(e => e.id === id);
+            if (expense) {
+                expense.paid = !expense.paid;
+                renderExpenses();
+                updateFinancialHealth();
+            }
+        }
+
+        // Update Financial Health
+        function updateFinancialHealth() {
+            const income = parseFloat(document.getElementById('monthlyIncome').value) || 0;
+            const savingsGoal = parseFloat(document.getElementById('savingsGoal').value) || 0;
+            
+            const totalExpenses = expenses.filter(e => !e.paid).reduce((sum, e) => sum + e.amount, 0);
+            const remaining = income - totalExpenses;
+            
+            // Update display
+            document.getElementById('totalExpenses').textContent = `$${totalExpenses.toFixed(2)}`;
+            document.getElementById('savingsDisplay').textContent = `$${savingsGoal.toFixed(2)}`;
+            document.getElementById('remainingBudget').textContent = `$${remaining.toFixed(2)}`;
+            
+            const remainingEl = document.getElementById('remainingBudget');
+            remainingEl.className = remaining >= 0 ? 'budget-value amount-positive' : 'budget-value amount-negative';
+
+            // Calculate score
+            let score = 100;
+            const overdueExpenses = expenses.filter(e => !e.paid && new Date(e.dueDate) < new Date()).length;
+            const highPriorityUnpaid = expenses.filter(e => !e.paid && e.priority === 'high').length;
+            
+            score -= overdueExpenses * 15;
+            score -= highPriorityUnpaid * 10;
+            
+            const spendingRatio = totalExpenses / income;
+            if (spendingRatio > 0.9) score -= 20;
+            else if (spendingRatio > 0.8) score -= 15;
+            
+            if (savingsGoal > 0) score += 5;
+            if (remaining >= savingsGoal) score += 10;
+
+            financialScore = Math.max(0, Math.min(100, score));
+            updateScoreDisplay('financial', financialScore);
+        }
+
+        // Update Score Display
+        function updateScoreDisplay(type, score) {
+            const scoreEl = document.getElementById(type + 'Score');
+            const progressEl = document.getElementById(type + 'Progress');
+            
+            scoreEl.textContent = `${Math.round(score)}%`;
+            progressEl.style.width = `${score}%`;
+            
+            progressEl.className = 'progress-fill';
+            if (score >= 70) progressEl.classList.add('progress-green');
+            else if (score >= 50) progressEl.classList.add('progress-yellow');
+            else progressEl.classList.add('progress-red');
+        }
+
+        // Check for Alerts
+        function checkForAlerts() {
+            const alertsContainer = document.getElementById('alertsContainer');
+            const now = new Date();
+            const [hours, minutes] = document.getElementById('currentTime').textContent.split(':').map(Number);
+            const currentMinutes = hours * 60 + minutes;
+
+            // Check for current task
+            const currentTask = scheduledTasks.find(t => 
+                !t.completed && 
+                t.startMinutes <= currentMinutes && 
+                t.endMinutes > currentMinutes &&
+                t.type !== 'wellness'
+            );
+
+            // Check for upcoming task
+            const upcomingTask = scheduledTasks.find(t => 
+                !t.completed && 
+                t.startMinutes > currentMinutes && 
+                t.startMinutes <= currentMinutes + 30 &&
+                t.type !== 'wellness'
+            );
+
+            let alertHTML = '';
+
+            if (currentTask) {
+                alertHTML += `
+                    <div class="alert alert-success">
+                        <span style="font-size: 1.5rem;">▶️</span>
+                        <div style="flex: 1;">
+                            <div style="font-weight: bold; font-size: 1.125rem;">Now: ${currentTask.title}</div>
+                            <div style="opacity: 0.9; font-size: 0.875rem;">${currentTask.location || ''} • Ends at ${formatTime(currentTask.endMinutes)}</div>
+                        </div>
+                        <button class="btn" style="background: white; color: #10b981;" onclick="toggleTaskComplete(${currentTask.id})">
+                            Complete
+                        </button>
+                    </div>
+                `;
+            } else if (upcomingTask) {
+                const minutesUntil = upcomingTask.startMinutes - currentMinutes;
+                alertHTML += `
+                    <div class="alert alert-warning">
+                        <span style="font-size: 1.5rem;">⚠️</span>
+                        <div style="flex: 1;">
+                            <div style="font-weight: bold; font-size: 1.125rem;">Starting Soon: ${upcomingTask.title}</div>
+                            <div style="opacity: 0.9; font-size: 0.875rem;">${upcomingTask.scheduledTime} • ${upcomingTask.location || ''}</div>
+                        </div>
+                        <div style="background: white; color: #f59e0b; padding: 0.5rem 1rem; border-radius: 0.5rem; font-weight: bold;">
+                            ${minutesUntil} min
+                        </div>
+                    </div>
+                `;
+            }
+
+            alertsContainer.innerHTML = alertHTML;
+        }
+
+        // Get Recommendations
+        function getFinancialRecommendations() {
+            const recommendations = [];
+            const income = parseFloat(document.getElementById('monthlyIncome').value) || 0;
+            const savingsGoal = parseFloat(document.getElementById('savingsGoal').value) || 0;
+            const totalExpenses = expenses.filter(e => !e.paid).reduce((sum, e) => sum + e.amount, 0);
+            const remaining = income - totalExpenses;
+            const overdueExpenses = expenses.filter(e => !e.paid && new Date(e.dueDate) < new Date());
+            const highPriorityUnpaid = expenses.filter(e => !e.paid && e.priority === 'high');
+
+            if (overdueExpenses.length > 0) {
+                recommendations.push({
+                    type: 'urgent',
+                    icon: '🚨',
+                    title: 'Overdue Payments Detected',
+                    description: `You have ${overdueExpenses.length} overdue payment(s). Pay these immediately to avoid penalties.`,
+                    action: 'Pay Now'
+                });
+            }
+
+            if (highPriorityUnpaid.length > 0) {
+                recommendations.push({
+                    type: 'warning',
+                    icon: '📈',
+                    title: 'High Priority Expenses',
+                    description: `${highPriorityUnpaid.length} high-priority expense(s) need attention this week.`,
+                    action: 'Review'
+                });
+            }
+
+            const spendingRatio = totalExpenses / income;
+            if (spendingRatio > 0.85) {
+                recommendations.push({
+                    type: 'warning',
+                    icon: '📉',
+                    title: 'High Spending Alert',
+                    description: `You're using ${(spendingRatio * 100).toFixed(0)}% of your income. Consider reducing non-essential purchases.`,
+                    action: 'Budget Review'
+                });
+            }
+
+            if (remaining >= savingsGoal && savingsGoal > 0) {
+                recommendations.push({
+                    type: 'success',
+                    icon: '🐷',
+                    title: 'Savings Goal Achievable',
+                    description: `Great! You can save $${savingsGoal} this month and still cover all expenses.`,
+                    action: 'Auto-Save'
+                });
+            }
+
+            const debtExpenses = expenses.filter(e => e.category === 'debt' && !e.paid);
+            if (debtExpenses.length > 0) {
+                const totalDebt = debtExpenses.reduce((sum, e) => sum + e.amount, 0);
+                recommendations.push({
+                    type: 'info',
+                    icon: '💼',
+                    title: 'Debt Repayment Strategy',
+                    description: `You have $${totalDebt.toFixed(2)} in debt payments. Consider the avalanche method: pay high-interest debts first.`,
+                    action: 'Learn More'
+                });
+            }
+
+            if (remaining > savingsGoal + 500) {
+                recommendations.push({
+                    type: 'success',
+                    icon: '📈',
+                    title: 'Extra Budget Available',
+                    description: `You have $${(remaining - savingsGoal).toFixed(0)} extra after expenses and savings. Consider investing or building emergency fund.`,
+                    action: 'Explore Options'
+                });
+            }
+
+            return recommendations;
+        }
+
+        // Render Recommendations
+        function renderRecommendations() {
+            const recommendations = getFinancialRecommendations();
+            const container = document.getElementById('recommendationsList');
+
+            if (recommendations.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #9ca3af; padding: 2rem;">No recommendations at this time. Great job managing your finances!</p>';
+                return;
+            }
+
+            container.innerHTML = recommendations.map(rec => `
+                <div class="recommendation-card rec-${rec.type}">
+                    <div class="rec-header">
+                        <span class="rec-icon">${rec.icon}</span>
+                        <div style="flex: 1;">
+                            <div class="rec-title">${rec.title}</div>
+                            <div class="rec-description">${rec.description}</div>
+                            <button class="rec-action">${rec.action}</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Spending Breakdown
+        function renderSpendingBreakdown() {
+            const totalExpenses = expenses.filter(e => !e.paid).reduce((sum, e) => sum + e.amount, 0);
+            const byCategory = {};
+
+            expenses.filter(e => !e.paid).forEach(expense => {
+                byCategory[expense.category] = (byCategory[expense.category] || 0) + expense.amount;
+            });
+
+            const container = document.getElementById('spendingBreakdown');
+
+            if (Object.keys(byCategory).length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #9ca3af; padding: 2rem;">No unpaid expenses to show.</p>';
+                return;
+            }
+
+            const categoryColors = {
+                church: '#9333ea',
+                business: '#3b82f6',
+                personal: '#10b981',
+                debt: '#ef4444',
+                purchase: '#f59e0b',
+                family: '#ec4899',
+                savings: '#14b8a6'
+            };
+
+            container.innerHTML = Object.entries(byCategory).map(([category, amount]) => {
+                const percentage = (amount / totalExpenses) * 100;
+                return `
+                    <div class="spending-item">
+                        <div class="spending-header">
+                            <div class="spending-label">
+                                <span>${categoryIcons[category]}</span>
+                                <span style="text-transform: capitalize;">${category}</span>
+                            </div>
+                            <span style="font-weight: bold;">$${amount.toFixed(2)}</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${percentage}%; background: ${categoryColors[category]};"></div>
+                        </div>
+                        <div class="spending-percentage">${percentage.toFixed(1)}% of total expenses</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Utility: Format Time
+        function formatTime(minutes) {
+            const hours = Math.floor(minutes / 60);
+            const mins = minutes % 60;
+            return `${String(hours).padStart(2, '0')}:${String(mins).padStart(2, '0')}`;
+        }
+
+        // Initialize on load
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>
