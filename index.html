@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Life Manager - Schedule & Finance</title>
+    <title>AI Life Manager Pro - Your Personal Assistant</title>
     <style>
         * {
             margin: 0;
@@ -21,6 +21,197 @@
         .container {
             max-width: 1400px;
             margin: 0 auto;
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .welcome-content {
+            background: white;
+            border-radius: 2rem;
+            padding: 3rem;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.5s;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .welcome-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .welcome-logo {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .welcome-title {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-subtitle {
+            color: #6b7280;
+            font-size: 1.125rem;
+        }
+
+        .welcome-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .feature-box {
+            text-align: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+            border-radius: 1rem;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-title {
+            font-weight: bold;
+            margin-bottom: 0.25rem;
+            color: #1f2937;
+        }
+
+        .feature-desc {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .welcome-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-welcome {
+            flex: 1;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 0.75rem;
+            font-size: 1.125rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary-welcome {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary-welcome:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary-welcome {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary-welcome:hover {
+            background: #f3f4f6;
+        }
+
+        /* Guide Overlay */
+        .guide-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .guide-content {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .guide-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 2rem;
+            height: 2rem;
+            cursor: pointer;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .guide-step {
+            margin-bottom: 2rem;
+        }
+
+        .guide-step h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+        }
+
+        .guide-step p {
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        .guide-navigation {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
         }
 
         /* Header Styles */
@@ -64,6 +255,12 @@
         .logo-text p {
             color: #6b7280;
             font-size: 0.875rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
         }
 
         .current-time {
@@ -237,13 +434,52 @@
             background: #059669;
         }
 
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-warning {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #d97706;
+        }
+
         .btn-small {
             padding: 0.5rem;
+        }
+
+        .btn-icon {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.25rem;
+            padding: 0.25rem;
+            transition: transform 0.2s;
+        }
+
+        .btn-icon:hover {
+            transform: scale(1.2);
         }
 
         /* Forms */
         .form-group {
             margin-bottom: 0.75rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.25rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #374151;
         }
 
         .form-control {
@@ -261,11 +497,42 @@
             box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.1);
         }
 
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
         .form-section {
             background: #f3f4f6;
             border-radius: 0.75rem;
             padding: 1rem;
             margin-bottom: 1rem;
+        }
+
+        /* Checkbox */
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .custom-checkbox {
+            width: 1.5rem;
+            height: 1.5rem;
+            border: 2px solid #9333ea;
+            border-radius: 0.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .custom-checkbox.checked {
+            background: #9333ea;
+            color: white;
         }
 
         /* Task/Expense Items */
@@ -280,6 +547,7 @@
             border: 2px solid;
             margin-bottom: 0.75rem;
             transition: all 0.3s;
+            position: relative;
         }
 
         .item-header {
@@ -307,11 +575,18 @@
             color: #6b7280;
         }
 
+        .item-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-direction: column;
+        }
+
         .badge {
             padding: 0.25rem 0.5rem;
             border-radius: 9999px;
             font-size: 0.75rem;
             font-weight: 600;
+            display: inline-block;
         }
 
         /* Priority Colors */
@@ -383,9 +658,7 @@
         }
 
         .item-completed {
-            opacity: 0.5;
-            background: #f9fafb !important;
-            border-color: #d1d5db !important;
+            opacity: 0.6;
         }
 
         .item-completed .item-title {
@@ -395,6 +668,12 @@
         .item-overdue {
             background: #fee2e2 !important;
             border-color: #fca5a5 !important;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
         }
 
         /* Alerts */
@@ -429,6 +708,154 @@
             color: white;
         }
 
+        .alert-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 900;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1f2937;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Pomodoro Timer */
+        .pomodoro-widget {
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            color: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .pomodoro-display {
+            font-size: 4rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .pomodoro-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .pomodoro-btn {
+            background: white;
+            color: #f59e0b;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Habit Tracker */
+        .habit-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .habit-item {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .habit-info h4 {
+            font-size: 1.125rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .habit-streak {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+
+        /* Charts */
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin: 1rem 0;
+        }
+
+        .chart-bar {
+            display: flex;
+            align-items: flex-end;
+            height: 250px;
+            gap: 0.5rem;
+            padding: 1rem 0;
+        }
+
+        .bar {
+            flex: 1;
+            background: linear-gradient(to top, #9333ea, #c084fc);
+            border-radius: 0.5rem 0.5rem 0 0;
+            min-height: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0.5rem;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .bar-label {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin-top: 0.5rem;
+        }
+
         /* Budget Overview */
         .budget-overview {
             border-top: 1px solid #e5e7eb;
@@ -458,133 +885,125 @@
             color: #ef4444;
         }
 
-        /* Recommendations */
-        .recommendations-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1rem;
+        /* History View */
+        .history-item {
+            background: #f9fafb;
+            border-left: 4px solid #9333ea;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 0.5rem;
         }
 
-        .recommendation-card {
-            padding: 1.25rem;
-            border-radius: 0.75rem;
-            border: 2px solid;
-        }
-
-        .rec-urgent {
-            background: #fee2e2;
-            border-color: #fca5a5;
-        }
-
-        .rec-warning {
-            background: #fed7aa;
-            border-color: #fdba74;
-        }
-
-        .rec-success {
-            background: #d1fae5;
-            border-color: #6ee7b7;
-        }
-
-        .rec-info {
-            background: #dbeafe;
-            border-color: #93c5fd;
-        }
-
-        .rec-header {
-            display: flex;
-            align-items: start;
-            gap: 0.75rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .rec-icon {
-            font-size: 1.5rem;
-        }
-
-        .rec-title {
+        .history-date {
             font-weight: bold;
-            font-size: 1.125rem;
+            color: #9333ea;
             margin-bottom: 0.5rem;
         }
 
-        .rec-description {
-            color: #374151;
+        .history-summary {
             font-size: 0.875rem;
-            margin-bottom: 0.75rem;
+            color: #6b7280;
         }
 
-        .rec-action {
+        /* Notifications */
+        .notification-panel {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            width: 350px;
+            max-height: calc(100vh - 2rem);
+            overflow-y: auto;
+            z-index: 800;
+        }
+
+        .notification {
             background: white;
-            padding: 0.5rem 1rem;
-            border-radius: 0.5rem;
-            border: 1px solid #d1d5db;
-            cursor: pointer;
-            font-size: 0.875rem;
-            font-weight: 600;
-            transition: all 0.3s;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            animation: slideInRight 0.3s;
         }
 
-        .rec-action:hover {
-            background: #f9fafb;
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
         }
 
-        /* Spending Breakdown */
-        .spending-item {
-            margin-bottom: 1rem;
-        }
-
-        .spending-header {
+        .notification-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 0.5rem;
         }
 
-        .spending-label {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-weight: 600;
+        .notification-title {
+            font-weight: bold;
+            color: #1f2937;
         }
 
-        .spending-percentage {
+        .notification-close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.25rem;
+            color: #9ca3af;
+        }
+
+        .notification-body {
             font-size: 0.875rem;
             color: #6b7280;
-            margin-top: 0.25rem;
+            margin-bottom: 0.75rem;
         }
 
-        /* Money Habits */
-        .habits-section {
-            background: linear-gradient(135deg, #9333ea, #3b82f6);
-            color: white;
-            border-radius: 1rem;
-            padding: 1.5rem;
-            margin-top: 1.5rem;
+        .notification-actions {
+            display: flex;
+            gap: 0.5rem;
         }
 
-        .habits-grid {
+        /* Multi-day View */
+        .calendar-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1rem;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
             margin-top: 1rem;
         }
 
-        .habit-card {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
+        .calendar-day {
+            background: white;
+            border: 2px solid #e5e7eb;
             border-radius: 0.5rem;
-            padding: 1rem;
+            padding: 0.75rem;
+            min-height: 120px;
+            cursor: pointer;
+            transition: all 0.3s;
         }
 
-        .habit-title {
+        .calendar-day:hover {
+            border-color: #9333ea;
+            box-shadow: 0 4px 6px rgba(147, 51, 234, 0.1);
+        }
+
+        .calendar-day.today {
+            border-color: #9333ea;
+            background: #f3e8ff;
+        }
+
+        .calendar-day-number {
             font-weight: bold;
             margin-bottom: 0.5rem;
+            color: #1f2937;
         }
 
-        .habit-description {
-            font-size: 0.875rem;
-            opacity: 0.9;
+        .calendar-task-count {
+            font-size: 0.75rem;
+            color: #6b7280;
         }
 
         /* Utilities */
@@ -598,6 +1017,10 @@
 
         .items-center {
             align-items: center;
+        }
+
+        .justify-between {
+            justify-content: space-between;
         }
 
         .gap-2 {
@@ -626,10 +1049,146 @@
             .grid-3 {
                 grid-template-columns: 1fr;
             }
+
+            .welcome-content {
+                padding: 2rem 1rem;
+            }
+
+            .notification-panel {
+                width: calc(100% - 2rem);
+                left: 1rem;
+                right: 1rem;
+            }
+
+            .calendar-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
         }
     </style>
 </head>
 <body>
+    <!-- Welcome Screen -->
+    <div id="welcomeScreen" class="welcome-screen">
+        <div class="welcome-content">
+            <div class="welcome-header">
+                <div class="welcome-logo">🧠✨</div>
+                <h1 class="welcome-title">AI Life Manager Pro</h1>
+                <p class="welcome-subtitle">Your Intelligent Assistant for Time & Money</p>
+            </div>
+
+            <div class="welcome-features">
+                <div class="feature-box">
+                    <div class="feature-icon">📅</div>
+                    <div class="feature-title">Smart Scheduling</div>
+                    <div class="feature-desc">AI optimizes your day based on priority, location, and energy</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">💰</div>
+                    <div class="feature-title">Budget Mastery</div>
+                    <div class="feature-desc">Track expenses, set goals, and achieve financial wellness</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">⏱️</div>
+                    <div class="feature-title">Pomodoro Timer</div>
+                    <div class="feature-desc">Stay focused with built-in productivity timer</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🎯</div>
+                    <div class="feature-title">Habit Tracking</div>
+                    <div class="feature-desc">Build positive habits and track your streaks</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-title">Visual Analytics</div>
+                    <div class="feature-desc">Charts and graphs to understand your patterns</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🔔</div>
+                    <div class="feature-title">Smart Alerts</div>
+                    <div class="feature-desc">Never miss deadlines with intelligent notifications</div>
+                </div>
+            </div>
+
+            <div style="background: #f3f4f6; padding: 1rem; border-radius: 0.75rem; margin: 1.5rem 0;">
+                <h3 style="color: #1f2937; margin-bottom: 0.5rem;">What You Can Do:</h3>
+                <ul style="color: #6b7280; line-height: 1.8; padding-left: 1.5rem;">
+                    <li>Schedule fixed appointments and flexible tasks</li>
+                    <li>Let AI find optimal time slots automatically</li>
+                    <li>Track all expenses with Naira currency (₦)</li>
+                    <li>Get personalized financial recommendations</li>
+                    <li>View spending patterns with interactive charts</li>
+                    <li>Build habits and maintain daily streaks</li>
+                    <li>Access 7-day history of your activities</li>
+                    <li>Receive alerts for overdue tasks & bills</li>
+                </ul>
+            </div>
+
+            <div class="welcome-actions">
+                <button class="btn-welcome btn-primary-welcome" onclick="startApp()">
+                    🚀 Get Started
+                </button>
+                <button class="btn-welcome btn-secondary-welcome" onclick="showGuide()">
+                    📖 View Guide
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Guide Overlay -->
+    <div id="guideOverlay" class="guide-overlay">
+        <div class="guide-content">
+            <button class="guide-close" onclick="closeGuide()">×</button>
+            <h2 style="color: #9333ea; margin-bottom: 1.5rem;">Quick Start Guide</h2>
+            
+            <div class="guide-step">
+                <h3>1️⃣ Set Your Budget</h3>
+                <p>Go to the Finance tab and enter your monthly income and savings goal. The app will calculate your available budget automatically.</p>
+            </div>
+
+            <div class="guide-step">
+                <h3>2️⃣ Add Tasks</h3>
+                <p>Click the + button under "Your Tasks". Choose Fixed Time for appointments (specific time) or Flexible for tasks that can happen anytime. You can now specify duration in hours and minutes!</p>
+            </div>
+
+            <div class="guide-step">
+                <h3>3️⃣ Add Expenses</h3>
+                <p>Track your spending in the Finance tab. Categorize expenses (Church, Business, Personal, Debt, etc.) and set priorities and due dates.</p>
+            </div>
+
+            <div class="guide-step">
+                <h3>4️⃣ Let AI Optimize</h3>
+                <p>Click "🧠 Re-optimize" and the AI will arrange your schedule based on priority, location, and energy levels. You'll have options to modify tasks before optimizing!</p>
+            </div>
+
+            <div class="guide-step">
+                <h3>5️⃣ Check Tasks Off</h3>
+                <p>Click the checkbox next to completed tasks. The checkbox stays visible until end of day, so you can see what you've accomplished!</p>
+            </div>
+
+            <div class="guide-step">
+                <h3>6️⃣ Track Habits</h3>
+                <p>Use the Habits tab to build positive routines. Check off daily habits and watch your streaks grow!</p>
+            </div>
+
+            <div class="guide-step">
+                <h3>7️⃣ Use Pomodoro</h3>
+                <p>Start focused work sessions with the built-in timer. Work for 25 minutes, then take a 5-minute break!</p>
+            </div>
+
+            <div class="guide-step">
+                <h3>8️⃣ Review History</h3>
+                <p>Check the History tab to see past tasks and expenses. Learn from your patterns!</p>
+            </div>
+
+            <div class="guide-navigation">
+                <button class="btn btn-primary" style="flex: 1;" onclick="closeGuide()">Got It!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Panel -->
+    <div id="notificationPanel" class="notification-panel"></div>
+
     <div class="container">
         <!-- Header -->
         <div class="header">
@@ -637,13 +1196,18 @@
                 <div class="logo-section">
                     <div class="logo">🧠</div>
                     <div class="logo-text">
-                        <h1>AI Life Manager</h1>
-                        <p>Schedule & Finance optimization in one place</p>
+                        <h1>AI Life Manager Pro</h1>
+                        <p>Complete control over your time and money</p>
                     </div>
                 </div>
-                <div class="current-time">
-                    <div class="time-display" id="currentTime">00:00</div>
-                    <div class="time-label">Current Time</div>
+                <div class="header-actions">
+                    <button class="btn btn-primary btn-small" onclick="showGuide()" title="Help Guide">
+                        ❓
+                    </button>
+                    <div class="current-time">
+                        <div class="time-display" id="currentTime">00:00</div>
+                        <div class="time-label">Current Time</div>
+                    </div>
                 </div>
             </div>
 
@@ -656,7 +1220,16 @@
                     💰 Finance
                 </button>
                 <button class="tab" onclick="switchTab('insights')">
-                    📊 AI Insights
+                    📊 Insights
+                </button>
+                <button class="tab" onclick="switchTab('habits')">
+                    🎯 Habits
+                </button>
+                <button class="tab" onclick="switchTab('calendar')">
+                    📆 Calendar
+                </button>
+                <button class="tab" onclick="switchTab('history')">
+                    📜 History
                 </button>
             </div>
         </div>
@@ -688,6 +1261,19 @@
                     <div class="progress-fill progress-yellow" id="financialProgress" style="width: 68%"></div>
                 </div>
             </div>
+
+            <div class="score-card">
+                <div class="score-header">
+                    <div class="score-label">
+                        <span>🔥</span>
+                        <span>Habit Streak</span>
+                    </div>
+                    <div class="score-value" style="color: #f59e0b;" id="habitStreak">0 days</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="habitProgress" style="width: 0%; background: #f59e0b;"></div>
+                </div>
+            </div>
         </div>
 
         <!-- Alerts Container -->
@@ -695,6 +1281,18 @@
 
         <!-- Schedule Tab -->
         <div id="scheduleTab" class="tab-content active">
+            <!-- Pomodoro Timer -->
+            <div class="pomodoro-widget">
+                <h3>⏱️ Pomodoro Timer</h3>
+                <div class="pomodoro-display" id="pomodoroDisplay">25:00</div>
+                <div class="pomodoro-controls">
+                    <button class="pomodoro-btn" onclick="startPomodoro()">▶️ Start</button>
+                    <button class="pomodoro-btn" onclick="pausePomodoro()">⏸️ Pause</button>
+                    <button class="pomodoro-btn" onclick="resetPomodoro()">🔄 Reset</button>
+                </div>
+                <p id="pomodoroStatus" style="margin-top: 1rem; opacity: 0.9;">Ready to focus!</p>
+            </div>
+
             <div class="grid grid-3">
                 <!-- Add Task Section -->
                 <div class="card">
@@ -707,28 +1305,50 @@
 
                     <div id="taskForm" class="form-section hidden">
                         <div class="form-group">
-                            <input type="text" class="form-control" id="taskTitle" placeholder="Task title">
+                            <label class="form-label">Task Title</label>
+                            <input type="text" class="form-control" id="taskTitle" placeholder="e.g., Team Meeting">
                         </div>
                         <div class="form-group">
+                            <label class="form-label">Type</label>
                             <select class="form-control" id="taskType">
-                                <option value="flexible">Flexible Time</option>
-                                <option value="fixed">Fixed Time</option>
+                                <option value="flexible">Flexible Time (AI decides when)</option>
+                                <option value="fixed">Fixed Time (Specific time)</option>
                             </select>
                         </div>
-                        <div class="form-group" id="taskTimeGroup" style="display: none;">
+                        <div class="form-group hidden" id="taskTimeGroup">
+                            <label class="form-label">Time</label>
                             <input type="time" class="form-control" id="taskTime">
                         </div>
                         <div class="form-group">
-                            <input type="number" class="form-control" id="taskDuration" placeholder="Duration (minutes)" value="30">
+                            <label class="form-label">Duration</label>
+                            <div class="form-row">
+                                <div>
+                                    <input type="number" class="form-control" id="taskHours" placeholder="Hours" value="0" min="0" max="12">
+                                </div>
+                                <div>
+                                    <input type="number" class="form-control" id="taskMinutes" placeholder="Minutes" value="30" min="0" max="59">
+                                </div>
+                            </div>
                         </div>
                         <div class="form-group">
-                            <input type="text" class="form-control" id="taskLocation" placeholder="Location">
+                            <label class="form-label">Location</label>
+                            <input type="text" class="form-control" id="taskLocation" placeholder="e.g., Office - Downtown">
                         </div>
                         <div class="form-group">
+                            <label class="form-label">Priority</label>
                             <select class="form-control" id="taskPriority">
                                 <option value="low">Low Priority</option>
                                 <option value="medium" selected>Medium Priority</option>
                                 <option value="high">High Priority</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Recurring</label>
+                            <select class="form-control" id="taskRecurring">
+                                <option value="none">One-time</option>
+                                <option value="daily">Daily</option>
+                                <option value="weekly">Weekly</option>
+                                <option value="monthly">Monthly</option>
                             </select>
                         </div>
                         <button class="btn btn-primary" style="width: 100%;" onclick="addTask()">Add Task</button>
@@ -741,7 +1361,7 @@
                 <div class="card" style="grid-column: span 2;">
                     <div class="card-header">
                         <h2 class="card-title">AI-Optimized Schedule</h2>
-                        <button class="btn btn-primary" onclick="scheduleTasksIntelligently()">
+                        <button class="btn btn-primary" onclick="showOptimizeOptions()">
                             🧠 Re-optimize
                         </button>
                     </div>
@@ -758,26 +1378,26 @@
                     <div class="card" style="margin-bottom: 1.5rem;">
                         <h3 class="card-title" style="margin-bottom: 1rem;">Budget Overview</h3>
                         <div class="form-group">
-                            <label style="font-size: 0.875rem; color: #6b7280;">Monthly Income</label>
-                            <input type="number" class="form-control" id="monthlyIncome" value="5000">
+                            <label class="form-label">Monthly Income (₦)</label>
+                            <input type="number" class="form-control" id="monthlyIncome" value="500000" onchange="updateFinancialHealth()">
                         </div>
                         <div class="form-group">
-                            <label style="font-size: 0.875rem; color: #6b7280;">Savings Goal</label>
-                            <input type="number" class="form-control" id="savingsGoal" value="1000">
+                            <label class="form-label">Savings Goal (₦)</label>
+                            <input type="number" class="form-control" id="savingsGoal" value="100000" onchange="updateFinancialHealth()">
                         </div>
 
                         <div class="budget-overview">
                             <div class="budget-row">
                                 <span class="budget-label">Total Expenses</span>
-                                <span class="budget-value amount-negative" id="totalExpenses">$0.00</span>
+                                <span class="budget-value amount-negative" id="totalExpenses">₦0.00</span>
                             </div>
                             <div class="budget-row">
                                 <span class="budget-label">Savings Goal</span>
-                                <span class="budget-value" style="color: #3b82f6;" id="savingsDisplay">$1000.00</span>
+                                <span class="budget-value" style="color: #3b82f6;" id="savingsDisplay">₦100,000.00</span>
                             </div>
                             <div class="budget-row">
                                 <span class="budget-label">Remaining</span>
-                                <span class="budget-value amount-positive" id="remainingBudget">$0.00</span>
+                                <span class="budget-value amount-positive" id="remainingBudget">₦0.00</span>
                             </div>
                         </div>
                     </div>
@@ -792,12 +1412,15 @@
 
                         <div id="expenseForm" class="form-section hidden">
                             <div class="form-group">
-                                <input type="text" class="form-control" id="expenseTitle" placeholder="Expense title">
+                                <label class="form-label">Expense Title</label>
+                                <input type="text" class="form-control" id="expenseTitle" placeholder="e.g., Church Tithe">
                             </div>
                             <div class="form-group">
-                                <input type="number" class="form-control" id="expenseAmount" placeholder="Amount ($)" step="0.01">
+                                <label class="form-label">Amount (₦)</label>
+                                <input type="number" class="form-control" id="expenseAmount" placeholder="0.00" step="0.01">
                             </div>
                             <div class="form-group">
+                                <label class="form-label">Category</label>
                                 <select class="form-control" id="expenseCategory">
                                     <option value="personal">Personal Needs</option>
                                     <option value="church">Church/Charity</option>
@@ -809,6 +1432,7 @@
                                 </select>
                             </div>
                             <div class="form-group">
+                                <label class="form-label">Priority</label>
                                 <select class="form-control" id="expensePriority">
                                     <option value="low">Low Priority</option>
                                     <option value="medium" selected>Medium Priority</option>
@@ -816,9 +1440,11 @@
                                 </select>
                             </div>
                             <div class="form-group">
+                                <label class="form-label">Due Date</label>
                                 <input type="date" class="form-control" id="expenseDueDate">
                             </div>
                             <div class="form-group">
+                                <label class="form-label">Recurring</label>
                                 <select class="form-control" id="expenseRecurring">
                                     <option value="none">One-time</option>
                                     <option value="weekly">Weekly</option>
@@ -835,7 +1461,7 @@
                 <div class="card" style="grid-column: span 2;">
                     <div class="card-header">
                         <h2 class="card-title">Expense List</h2>
-                        <button class="btn btn-success" onclick="organizeExpenses()">
+                        <button class="btn btn-success" onclick="showExpenseOptions()">
                             🧠 AI Organize
                         </button>
                     </div>
@@ -848,85 +1474,241 @@
         <div id="insightsTab" class="tab-content">
             <div class="card">
                 <h2 class="card-title" style="margin-bottom: 1.5rem;">
-                    <span style="display: flex; align-items: center; gap: 0.5rem;">
-                        🧠 AI-Powered Recommendations
-                    </span>
+                    🧠 AI-Powered Recommendations
                 </h2>
-                <div id="recommendationsList" class="recommendations-grid"></div>
+                <div id="recommendationsList"></div>
+            </div>
+
+            <div class="card" style="margin-top: 1.5rem;">
+                <h2 class="card-title" style="margin-bottom: 1.5rem;">📊 Spending Trends (Last 7 Days)</h2>
+                <div class="chart-container">
+                    <div class="chart-bar" id="spendingChart"></div>
+                </div>
             </div>
 
             <div class="card" style="margin-top: 1.5rem;">
                 <h2 class="card-title" style="margin-bottom: 1.5rem;">Spending by Category</h2>
                 <div id="spendingBreakdown"></div>
             </div>
+        </div>
 
-            <div class="habits-section">
-                <h2 style="font-size: 1.5rem; font-weight: bold; margin-bottom: 1rem;">💡 Smart Money Habits</h2>
-                <div class="habits-grid">
-                    <div class="habit-card">
-                        <div class="habit-title">50/30/20 Budget Rule</div>
-                        <div class="habit-description">50% needs, 30% wants, 20% savings & debt repayment</div>
+        <!-- Habits Tab -->
+        <div id="habitsTab" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Daily Habits</h2>
+                    <button class="btn btn-primary btn-small" onclick="toggleForm('habitForm')">
+                        ➕
+                    </button>
+                </div>
+
+                <div id="habitForm" class="form-section hidden">
+                    <div class="form-group">
+                        <label class="form-label">Habit Name</label>
+                        <input type="text" class="form-control" id="habitName" placeholder="e.g., Drink 8 glasses of water">
                     </div>
-                    <div class="habit-card">
-                        <div class="habit-title">Emergency Fund</div>
-                        <div class="habit-description">Save 3-6 months of expenses for unexpected situations</div>
+                    <div class="form-group">
+                        <label class="form-label">Goal</label>
+                        <select class="form-control" id="habitGoal">
+                            <option value="daily">Daily</option>
+                            <option value="weekly">3x per week</option>
+                            <option value="custom">Custom frequency</option>
+                        </select>
                     </div>
-                    <div class="habit-card">
-                        <div class="habit-title">Pay Yourself First</div>
-                        <div class="habit-description">Set up automatic transfers to savings on payday</div>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="addHabit()">Add Habit</button>
+                </div>
+
+                <div class="habit-grid" id="habitList"></div>
+            </div>
+        </div>
+
+        <!-- Calendar Tab -->
+        <div id="calendarTab" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">7-Day View</h2>
+                    <div class="flex gap-2">
+                        <button class="btn btn-primary btn-small" onclick="previousWeek()">◀</button>
+                        <button class="btn btn-primary btn-small" onclick="nextWeek()">▶</button>
                     </div>
-                    <div class="habit-card">
-                        <div class="habit-title">Track Every Dollar</div>
-                        <div class="habit-description">Awareness is the first step to better spending habits</div>
-                    </div>
+                </div>
+                <div class="calendar-grid" id="calendarGrid"></div>
+            </div>
+        </div>
+
+        <!-- History Tab -->
+        <div id="historyTab" class="tab-content">
+            <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                <div class="card">
+                    <h2 class="card-title" style="margin-bottom: 1rem;">📅 Task History (Last 7 Days)</h2>
+                    <div id="taskHistory"></div>
+                </div>
+                <div class="card">
+                    <h2 class="card-title" style="margin-bottom: 1rem;">💰 Expense History (Last 7 Days)</h2>
+                    <div id="expenseHistory"></div>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- Modals -->
+    <!-- Optimize Options Modal -->
+    <div id="optimizeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Optimize Options</h3>
+                <button class="btn-icon" onclick="closeModal('optimizeModal')">×</button>
+            </div>
+            <p style="color: #6b7280; margin-bottom: 1rem;">Before optimizing, would you like to modify any tasks?</p>
+            <div id="optimizeTaskList" style="max-height: 300px; overflow-y: auto;"></div>
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="proceedWithOptimize()">Optimize Now</button>
+                <button class="btn btn-danger" onclick="closeModal('optimizeModal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Task Modal -->
+    <div id="editTaskModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit Task</h3>
+                <button class="btn-icon" onclick="closeModal('editTaskModal')">×</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Title</label>
+                <input type="text" class="form-control" id="editTaskTitle">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Duration</label>
+                <div class="form-row">
+                    <input type="number" class="form-control" id="editTaskHours" placeholder="Hours">
+                    <input type="number" class="form-control" id="editTaskMinutes" placeholder="Minutes">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Priority</label>
+                <select class="form-control" id="editTaskPriority">
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-success" onclick="saveTaskEdit()">Save Changes</button>
+                <button class="btn btn-danger" onclick="closeModal('editTaskModal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Expense Options Modal -->
+    <div id="expenseOptionsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Organize Options</h3>
+                <button class="btn-icon" onclick="closeModal('expenseOptionsModal')">×</button>
+            </div>
+            <p style="color: #6b7280; margin-bottom: 1rem;">Before organizing, would you like to modify any expenses?</p>
+            <div id="organizeExpenseList" style="max-height: 300px; overflow-y: auto;"></div>
+            <div class="modal-actions">
+                <button class="btn btn-success" onclick="proceedWithOrganize()">Organize Now</button>
+                <button class="btn btn-danger" onclick="closeModal('expenseOptionsModal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Expense Modal -->
+    <div id="editExpenseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit Expense</h3>
+                <button class="btn-icon" onclick="closeModal('editExpenseModal')">×</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Title</label>
+                <input type="text" class="form-control" id="editExpenseTitle">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Amount (₦)</label>
+                <input type="number" class="form-control" id="editExpenseAmount">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Priority</label>
+                <select class="form-control" id="editExpensePriority">
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-success" onclick="saveExpenseEdit()">Save Changes</button>
+                <button class="btn btn-danger" onclick="closeModal('editExpenseModal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overdue Task Modal -->
+    <div id="overdueTaskModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">⚠️ Overdue Task</h3>
+            </div>
+            <p id="overdueTaskMessage" style="margin-bottom: 1.5rem; color: #6b7280;"></p>
+            <div class="modal-actions">
+                <button class="btn btn-success" onclick="rescheduleTask()">Reschedule</button>
+                <button class="btn btn-warning" onclick="moveToNextDay()">Move to Tomorrow</button>
+                <button class="btn btn-danger" onclick="deleteOverdueTask()">Delete Task</button>
+            </div>
+        </div>
+    </div>
+
     <script>
-        // State Management
-        let tasks = [
-            { id: 1, title: "Team Meeting", type: "fixed", time: "09:00", duration: 60, location: "Office - Downtown", priority: "high", completed: false },
-            { id: 2, title: "Gym Workout", type: "flexible", duration: 90, location: "Fitness Center - Midtown", priority: "medium", completed: false },
-            { id: 3, title: "Client Presentation", type: "fixed", time: "14:00", duration: 120, location: "Client Office - Uptown", priority: "high", completed: false }
-        ];
-
-        let expenses = [
-            { id: 1, title: "Church Tithe", amount: 500, category: "church", priority: "high", dueDate: "2026-02-21", recurring: "monthly", paid: false },
-            { id: 2, title: "Business License Renewal", amount: 350, category: "business", priority: "high", dueDate: "2026-02-16", recurring: "yearly", paid: false },
-            { id: 3, title: "Groceries", amount: 200, category: "personal", priority: "medium", dueDate: "2026-02-19", recurring: "weekly", paid: false },
-            { id: 4, title: "Credit Card Payment", amount: 850, category: "debt", priority: "high", dueDate: "2026-02-20", recurring: "monthly", paid: false },
-            { id: 5, title: "New Laptop", amount: 1200, category: "purchase", priority: "medium", dueDate: "2026-02-28", recurring: "none", paid: false }
-        ];
-
+        // ===== STATE MANAGEMENT =====
+        let tasks = [];
+        let expenses = [];
+        let habits = [];
         let scheduledTasks = [];
         let wellnessScore = 75;
         let financialScore = 68;
-
-        // Category Icons
-        const categoryIcons = {
-            church: '⛪',
-            business: '💼',
-            personal: '🏠',
-            debt: '💳',
-            purchase: '🛒',
-            family: '👨‍👩‍👧‍👦',
-            savings: '🐷'
+        let history = {
+            tasks: {},
+            expenses: {}
         };
+        let currentEditingTask = null;
+        let currentEditingExpense = null;
+        let currentOverdueTask = null;
+        let calendarWeekOffset = 0;
 
-        // Initialize
+        // Pomodoro state
+        let pomodoroTime = 25 * 60; // 25 minutes in seconds
+        let pomodoroInterval = null;
+        let pomodoroRunning = false;
+        let pomodoroMode = 'work'; // 'work' or 'break'
+
+        // ===== INITIALIZATION =====
         function init() {
+            // Check if first time user
+            const hasSeenWelcome = localStorage.getItem('hasSeenWelcome');
+            if (!hasSeenWelcome) {
+                document.getElementById('welcomeScreen').style.display = 'flex';
+            } else {
+                document.getElementById('welcomeScreen').style.display = 'none';
+            }
+
+            // Load data from localStorage
+            loadFromStorage();
+
             updateClock();
             setInterval(updateClock, 1000);
             
-            // Show task type time field when fixed is selected
+            // Check for overdue items every minute
+            setInterval(checkOverdueItems, 60000);
+            
             document.getElementById('taskType').addEventListener('change', function() {
                 const timeGroup = document.getElementById('taskTimeGroup');
-                timeGroup.style.display = this.value === 'fixed' ? 'block' : 'none';
+                timeGroup.classList.toggle('hidden', this.value !== 'fixed');
             });
 
-            // Update budget calculations when income/savings change
             document.getElementById('monthlyIncome').addEventListener('input', updateFinancialHealth);
             document.getElementById('savingsGoal').addEventListener('input', updateFinancialHealth);
 
@@ -934,9 +1716,61 @@
             scheduleTasksIntelligently();
             renderExpenses();
             updateFinancialHealth();
+            renderHabits();
+            renderCalendar();
+            renderHistory();
+            calculateHabitStreak();
+
+            // End of day check (at midnight)
+            setInterval(() => {
+                const now = new Date();
+                if (now.getHours() === 0 && now.getMinutes() === 0) {
+                    endOfDayReset();
+                }
+            }, 60000);
         }
 
-        // Clock
+        // ===== WELCOME & GUIDE =====
+        function startApp() {
+            document.getElementById('welcomeScreen').style.display = 'none';
+            localStorage.setItem('hasSeenWelcome', 'true');
+        }
+
+        function showGuide() {
+            document.getElementById('guideOverlay').style.display = 'flex';
+        }
+
+        function closeGuide() {
+            document.getElementById('guideOverlay').style.display = 'none';
+        }
+
+        // ===== STORAGE =====
+        function saveToStorage() {
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+            localStorage.setItem('expenses', JSON.stringify(expenses));
+            localStorage.setItem('habits', JSON.stringify(habits));
+            localStorage.setItem('history', JSON.stringify(history));
+            localStorage.setItem('monthlyIncome', document.getElementById('monthlyIncome').value);
+            localStorage.setItem('savingsGoal', document.getElementById('savingsGoal').value);
+        }
+
+        function loadFromStorage() {
+            const savedTasks = localStorage.getItem('tasks');
+            const savedExpenses = localStorage.getItem('expenses');
+            const savedHabits = localStorage.getItem('habits');
+            const savedHistory = localStorage.getItem('history');
+            const savedIncome = localStorage.getItem('monthlyIncome');
+            const savedGoal = localStorage.getItem('savingsGoal');
+
+            if (savedTasks) tasks = JSON.parse(savedTasks);
+            if (savedExpenses) expenses = JSON.parse(savedExpenses);
+            if (savedHabits) habits = JSON.parse(savedHabits);
+            if (savedHistory) history = JSON.parse(savedHistory);
+            if (savedIncome) document.getElementById('monthlyIncome').value = savedIncome;
+            if (savedGoal) document.getElementById('savingsGoal').value = savedGoal;
+        }
+
+        // ===== CLOCK =====
         function updateClock() {
             const now = new Date();
             const hours = String(now.getHours()).padStart(2, '0');
@@ -946,39 +1780,56 @@
             checkForAlerts();
         }
 
-        // Tab Switching
+        // ===== TAB SWITCHING =====
         function switchTab(tabName) {
-            // Update tab buttons
             document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
             event.target.closest('.tab').classList.add('active');
 
-            // Update tab content
             document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
             document.getElementById(tabName + 'Tab').classList.add('active');
 
             if (tabName === 'insights') {
                 renderRecommendations();
+                renderSpendingChart();
                 renderSpendingBreakdown();
+            } else if (tabName === 'habits') {
+                renderHabits();
+            } else if (tabName === 'calendar') {
+                renderCalendar();
+            } else if (tabName === 'history') {
+                renderHistory();
             }
         }
 
-        // Toggle Forms
+        // ===== MODAL MANAGEMENT =====
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        // ===== FORM TOGGLES =====
         function toggleForm(formId) {
             const form = document.getElementById(formId);
             form.classList.toggle('hidden');
         }
 
-        // Add Task
+        // ===== TASK MANAGEMENT =====
         function addTask() {
             const title = document.getElementById('taskTitle').value;
             const type = document.getElementById('taskType').value;
             const time = document.getElementById('taskTime').value;
-            const duration = parseInt(document.getElementById('taskDuration').value);
+            const hours = parseInt(document.getElementById('taskHours').value) || 0;
+            const minutes = parseInt(document.getElementById('taskMinutes').value) || 0;
+            const duration = hours * 60 + minutes;
             const location = document.getElementById('taskLocation').value;
             const priority = document.getElementById('taskPriority').value;
+            const recurring = document.getElementById('taskRecurring').value;
 
-            if (!title) {
-                alert('Please enter a task title');
+            if (!title || duration <= 0) {
+                showNotification('Please enter task title and duration', 'warning');
                 return;
             }
 
@@ -990,7 +1841,9 @@
                 duration,
                 location,
                 priority,
-                completed: false
+                recurring,
+                completed: false,
+                createdDate: new Date().toISOString().split('T')[0]
             };
 
             tasks.push(task);
@@ -998,21 +1851,24 @@
             // Reset form
             document.getElementById('taskTitle').value = '';
             document.getElementById('taskTime').value = '';
-            document.getElementById('taskDuration').value = '30';
+            document.getElementById('taskHours').value = '0';
+            document.getElementById('taskMinutes').value = '30';
             document.getElementById('taskLocation').value = '';
             toggleForm('taskForm');
 
+            saveToStorage();
             renderTasks();
             scheduleTasksIntelligently();
+            showNotification('Task added successfully!', 'success');
         }
 
-        // Render Tasks
         function renderTasks() {
             const taskList = document.getElementById('taskList');
-            const incompleteTasks = tasks.filter(t => !t.completed);
+            const today = new Date().toISOString().split('T')[0];
+            const incompleteTasks = tasks.filter(t => !t.completed && t.createdDate === today);
 
             if (incompleteTasks.length === 0) {
-                taskList.innerHTML = '<p style="color: #9ca3af; text-align: center; padding: 2rem;">No tasks yet. Add one to get started!</p>';
+                taskList.innerHTML = '<p style="color: #9ca3af; text-align: center; padding: 2rem;">No tasks for today. Add one to get started!</p>';
                 return;
             }
 
@@ -1021,23 +1877,107 @@
                     <div class="item-content">
                         <div class="item-title">${task.title}</div>
                         <div class="item-meta">
-                            <span>${task.type === 'fixed' ? task.time + ' •' : 'Flexible •'} ${task.duration}min</span>
+                            <span>${task.type === 'fixed' ? task.time + ' •' : 'Flexible •'} ${formatDuration(task.duration)}</span>
                             ${task.location ? `<span>📍 ${task.location}</span>` : ''}
+                            ${task.recurring !== 'none' ? `<span class="badge" style="background: #dbeafe; color: #1e40af;">${task.recurring.toUpperCase()}</span>` : ''}
                         </div>
                     </div>
                 </div>
             `).join('');
         }
 
-        // AI Scheduling Algorithm
+        function formatDuration(minutes) {
+            const hours = Math.floor(minutes / 60);
+            const mins = minutes % 60;
+            if (hours > 0 && mins > 0) return `${hours}h ${mins}m`;
+            if (hours > 0) return `${hours}h`;
+            return `${mins}m`;
+        }
+
+        // ===== OPTIMIZE OPTIONS =====
+        function showOptimizeOptions() {
+            const modal = document.getElementById('optimizeModal');
+            const taskListDiv = document.getElementById('optimizeTaskList');
+            const today = new Date().toISOString().split('T')[0];
+            const todayTasks = tasks.filter(t => !t.completed && t.createdDate === today);
+
+            if (todayTasks.length === 0) {
+                showNotification('No tasks to optimize', 'warning');
+                return;
+            }
+
+            taskListDiv.innerHTML = todayTasks.map(task => `
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #f9fafb; border-radius: 0.5rem; margin-bottom: 0.5rem;">
+                    <div>
+                        <div style="font-weight: bold;">${task.title}</div>
+                        <div style="font-size: 0.875rem; color: #6b7280;">${formatDuration(task.duration)} • ${task.priority}</div>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="btn btn-primary btn-small" onclick="editTask(${task.id})">✏️</button>
+                        <button class="btn btn-danger btn-small" onclick="deleteTask(${task.id})">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
+
+            showModal('optimizeModal');
+        }
+
+        function editTask(taskId) {
+            const task = tasks.find(t => t.id === taskId);
+            if (!task) return;
+
+            currentEditingTask = taskId;
+            document.getElementById('editTaskTitle').value = task.title;
+            document.getElementById('editTaskHours').value = Math.floor(task.duration / 60);
+            document.getElementById('editTaskMinutes').value = task.duration % 60;
+            document.getElementById('editTaskPriority').value = task.priority;
+
+            closeModal('optimizeModal');
+            showModal('editTaskModal');
+        }
+
+        function saveTaskEdit() {
+            const task = tasks.find(t => t.id === currentEditingTask);
+            if (!task) return;
+
+            task.title = document.getElementById('editTaskTitle').value;
+            const hours = parseInt(document.getElementById('editTaskHours').value) || 0;
+            const minutes = parseInt(document.getElementById('editTaskMinutes').value) || 0;
+            task.duration = hours * 60 + minutes;
+            task.priority = document.getElementById('editTaskPriority').value;
+
+            saveToStorage();
+            closeModal('editTaskModal');
+            showNotification('Task updated successfully!', 'success');
+            renderTasks();
+        }
+
+        function deleteTask(taskId) {
+            if (confirm('Are you sure you want to delete this task?')) {
+                tasks = tasks.filter(t => t.id !== taskId);
+                saveToStorage();
+                closeModal('optimizeModal');
+                showNotification('Task deleted', 'success');
+                renderTasks();
+                scheduleTasksIntelligently();
+            }
+        }
+
+        function proceedWithOptimize() {
+            closeModal('optimizeModal');
+            scheduleTasksIntelligently();
+            showNotification('Schedule optimized!', 'success');
+        }
+
+        // ===== AI SCHEDULING =====
         function scheduleTasksIntelligently() {
             let scheduled = [];
-            let currentSlot = 8 * 60; // 8:00 AM in minutes
+            let currentSlot = 8 * 60;
+            const today = new Date().toISOString().split('T')[0];
 
-            const fixedTasks = tasks.filter(t => t.type === 'fixed' && !t.completed);
-            const flexibleTasks = tasks.filter(t => t.type === 'flexible' && !t.completed);
+            const fixedTasks = tasks.filter(t => t.type === 'fixed' && !t.completed && t.createdDate === today);
+            const flexibleTasks = tasks.filter(t => t.type === 'flexible' && !t.completed && t.createdDate === today);
 
-            // Add fixed tasks
             fixedTasks.forEach(task => {
                 const [hours, minutes] = task.time.split(':').map(Number);
                 const startMinutes = hours * 60 + minutes;
@@ -1051,7 +1991,6 @@
 
             scheduled.sort((a, b) => a.startMinutes - b.startMinutes);
 
-            // Score and sort flexible tasks
             const scoredFlexible = flexibleTasks.map(task => {
                 let score = 0;
                 if (task.priority === 'high') score += 100;
@@ -1062,7 +2001,6 @@
 
             scoredFlexible.sort((a, b) => b.score - a.score);
 
-            // Insert flexible tasks
             scoredFlexible.forEach(flexTask => {
                 let bestSlot = null;
                 let bestScore = -1;
@@ -1101,7 +2039,6 @@
                 }
             });
 
-            // Add wellness breaks
             const withBreaks = [];
             scheduled.forEach((task, index) => {
                 withBreaks.push(task);
@@ -1134,7 +2071,6 @@
             calculateWellnessScore();
         }
 
-        // Render Schedule
         function renderSchedule() {
             const scheduleList = document.getElementById('scheduleList');
 
@@ -1157,34 +2093,43 @@
                                 </div>
                                 <div class="item-title">${task.title}</div>
                                 <div class="item-meta">
-                                    <span>${task.duration} min</span>
+                                    <span>${formatDuration(task.duration)}</span>
                                     ${task.location ? `<span>📍 ${task.location}</span>` : ''}
                                     ${task.type === 'wellness' ? '<span class="badge" style="background: #dbeafe; color: #1e40af;">WELLNESS</span>' : ''}
                                 </div>
                             </div>
-                            ${!isCompleted && task.type !== 'wellness' ? `
-                                <button class="btn btn-primary btn-small" onclick="toggleTaskComplete(${task.id})">
-                                    ✓
-                                </button>
+                            ${task.type !== 'wellness' ? `
+                                <div class="checkbox-container" onclick="toggleTaskComplete(${task.id})">
+                                    <div class="custom-checkbox ${isCompleted ? 'checked' : ''}">
+                                        ${isCompleted ? '✓' : ''}
+                                    </div>
+                                </div>
                             ` : ''}
-                            ${isCompleted ? '<div style="background: #10b981; color: white; padding: 0.5rem; border-radius: 0.5rem;">✓</div>' : ''}
                         </div>
                     </div>
                 `;
             }).join('');
         }
 
-        // Toggle Task Complete
         function toggleTaskComplete(id) {
             const task = tasks.find(t => t.id === id);
             if (task) {
                 task.completed = !task.completed;
+                
+                // Add to history
+                const today = new Date().toISOString().split('T')[0];
+                if (!history.tasks[today]) history.tasks[today] = [];
+                if (task.completed && !history.tasks[today].find(t => t.id === id)) {
+                    history.tasks[today].push({...task, completedAt: new Date().toISOString()});
+                }
+
+                saveToStorage();
                 renderTasks();
                 scheduleTasksIntelligently();
+                calculateHabitStreak();
             }
         }
 
-        // Calculate Wellness Score
         function calculateWellnessScore() {
             let score = 100;
             const workHours = scheduledTasks.filter(t => t.type !== 'wellness').reduce((sum, t) => sum + t.duration, 0) / 60;
@@ -1199,7 +2144,7 @@
             updateScoreDisplay('wellness', wellnessScore);
         }
 
-        // Add Expense
+        // ===== EXPENSE MANAGEMENT =====
         function addExpense() {
             const title = document.getElementById('expenseTitle').value;
             const amount = parseFloat(document.getElementById('expenseAmount').value);
@@ -1209,7 +2154,7 @@
             const recurring = document.getElementById('expenseRecurring').value;
 
             if (!title || !amount || !dueDate) {
-                alert('Please fill in all required fields');
+                showNotification('Please fill in all required fields', 'warning');
                 return;
             }
 
@@ -1221,22 +2166,94 @@
                 priority,
                 dueDate,
                 recurring,
-                paid: false
+                paid: false,
+                createdDate: new Date().toISOString().split('T')[0]
             };
 
             expenses.push(expense);
 
-            // Reset form
             document.getElementById('expenseTitle').value = '';
             document.getElementById('expenseAmount').value = '';
             document.getElementById('expenseDueDate').value = '';
             toggleForm('expenseForm');
 
+            saveToStorage();
+            renderExpenses();
+            updateFinancialHealth();
+            showNotification('Expense added successfully!', 'success');
+        }
+
+        function showExpenseOptions() {
+            const modal = document.getElementById('expenseOptionsModal');
+            const expenseListDiv = document.getElementById('organizeExpenseList');
+            const unpaidExpenses = expenses.filter(e => !e.paid);
+
+            if (unpaidExpenses.length === 0) {
+                showNotification('No unpaid expenses to organize', 'warning');
+                return;
+            }
+
+            expenseListDiv.innerHTML = unpaidExpenses.map(expense => `
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #f9fafb; border-radius: 0.5rem; margin-bottom: 0.5rem;">
+                    <div>
+                        <div style="font-weight: bold;">${expense.title}</div>
+                        <div style="font-size: 0.875rem; color: #6b7280;">₦${expense.amount.toLocaleString()} • ${expense.priority}</div>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="btn btn-primary btn-small" onclick="editExpense(${expense.id})">✏️</button>
+                        <button class="btn btn-danger btn-small" onclick="deleteExpense(${expense.id})">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
+
+            showModal('expenseOptionsModal');
+        }
+
+        function editExpense(expenseId) {
+            const expense = expenses.find(e => e.id === expenseId);
+            if (!expense) return;
+
+            currentEditingExpense = expenseId;
+            document.getElementById('editExpenseTitle').value = expense.title;
+            document.getElementById('editExpenseAmount').value = expense.amount;
+            document.getElementById('editExpensePriority').value = expense.priority;
+
+            closeModal('expenseOptionsModal');
+            showModal('editExpenseModal');
+        }
+
+        function saveExpenseEdit() {
+            const expense = expenses.find(e => e.id === currentEditingExpense);
+            if (!expense) return;
+
+            expense.title = document.getElementById('editExpenseTitle').value;
+            expense.amount = parseFloat(document.getElementById('editExpenseAmount').value);
+            expense.priority = document.getElementById('editExpensePriority').value;
+
+            saveToStorage();
+            closeModal('editExpenseModal');
+            showNotification('Expense updated successfully!', 'success');
             renderExpenses();
             updateFinancialHealth();
         }
 
-        // Organize Expenses
+        function deleteExpense(expenseId) {
+            if (confirm('Are you sure you want to delete this expense?')) {
+                expenses = expenses.filter(e => e.id !== expenseId);
+                saveToStorage();
+                closeModal('expenseOptionsModal');
+                showNotification('Expense deleted', 'success');
+                renderExpenses();
+                updateFinancialHealth();
+            }
+        }
+
+        function proceedWithOrganize() {
+            closeModal('expenseOptionsModal');
+            organizeExpenses();
+            showNotification('Expenses organized!', 'success');
+        }
+
         function organizeExpenses() {
             const priorityScore = { high: 3, medium: 2, low: 1 };
             expenses.sort((a, b) => {
@@ -1246,11 +2263,20 @@
                 return new Date(a.dueDate) - new Date(b.dueDate);
             });
             renderExpenses();
+            saveToStorage();
         }
 
-        // Render Expenses
         function renderExpenses() {
             const expenseList = document.getElementById('expenseList');
+            const categoryIcons = {
+                church: '⛪',
+                business: '💼',
+                personal: '🏠',
+                debt: '💳',
+                purchase: '🛒',
+                family: '👨‍👩‍👧‍👦',
+                savings: '🐷'
+            };
 
             if (expenses.length === 0) {
                 expenseList.innerHTML = '<div style="text-align: center; padding: 3rem; color: #9ca3af;"><div style="font-size: 3rem; margin-bottom: 1rem;">💰</div><p>Add expenses to track your spending</p></div>';
@@ -1267,7 +2293,7 @@
                             <div class="item-content">
                                 <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
                                     <span>${categoryIcons[expense.category]}</span>
-                                    <span style="font-weight: bold; font-size: 1.5rem;">$${expense.amount.toFixed(2)}</span>
+                                    <span style="font-weight: bold; font-size: 1.5rem;">₦${expense.amount.toLocaleString()}</span>
                                     ${isOverdue ? '<span class="badge" style="background: #ef4444; color: white;">OVERDUE</span>' : ''}
                                 </div>
                                 <div class="item-title">${expense.title}</div>
@@ -1278,26 +2304,35 @@
                                     ${expense.recurring !== 'none' ? `<span class="badge" style="background: #dbeafe; color: #1e40af;">${expense.recurring.toUpperCase()}</span>` : ''}
                                 </div>
                             </div>
-                            <button class="btn ${isPaid ? 'btn-success' : 'btn-primary'} btn-small" onclick="toggleExpensePaid(${expense.id})">
-                                ✓
-                            </button>
+                            <div class="checkbox-container" onclick="toggleExpensePaid(${expense.id})">
+                                <div class="custom-checkbox ${isPaid ? 'checked' : ''}">
+                                    ${isPaid ? '✓' : ''}
+                                </div>
+                            </div>
                         </div>
                     </div>
                 `;
             }).join('');
         }
 
-        // Toggle Expense Paid
         function toggleExpensePaid(id) {
             const expense = expenses.find(e => e.id === id);
             if (expense) {
                 expense.paid = !expense.paid;
+                
+                // Add to history
+                const today = new Date().toISOString().split('T')[0];
+                if (!history.expenses[today]) history.expenses[today] = [];
+                if (expense.paid && !history.expenses[today].find(e => e.id === id)) {
+                    history.expenses[today].push({...expense, paidAt: new Date().toISOString()});
+                }
+
+                saveToStorage();
                 renderExpenses();
                 updateFinancialHealth();
             }
         }
 
-        // Update Financial Health
         function updateFinancialHealth() {
             const income = parseFloat(document.getElementById('monthlyIncome').value) || 0;
             const savingsGoal = parseFloat(document.getElementById('savingsGoal').value) || 0;
@@ -1305,15 +2340,13 @@
             const totalExpenses = expenses.filter(e => !e.paid).reduce((sum, e) => sum + e.amount, 0);
             const remaining = income - totalExpenses;
             
-            // Update display
-            document.getElementById('totalExpenses').textContent = `$${totalExpenses.toFixed(2)}`;
-            document.getElementById('savingsDisplay').textContent = `$${savingsGoal.toFixed(2)}`;
-            document.getElementById('remainingBudget').textContent = `$${remaining.toFixed(2)}`;
+            document.getElementById('totalExpenses').textContent = `₦${totalExpenses.toLocaleString()}`;
+            document.getElementById('savingsDisplay').textContent = `₦${savingsGoal.toLocaleString()}`;
+            document.getElementById('remainingBudget').textContent = `₦${remaining.toLocaleString()}`;
             
             const remainingEl = document.getElementById('remainingBudget');
             remainingEl.className = remaining >= 0 ? 'budget-value amount-positive' : 'budget-value amount-negative';
 
-            // Calculate score
             let score = 100;
             const overdueExpenses = expenses.filter(e => !e.paid && new Date(e.dueDate) < new Date()).length;
             const highPriorityUnpaid = expenses.filter(e => !e.paid && e.priority === 'high').length;
@@ -1330,9 +2363,9 @@
 
             financialScore = Math.max(0, Math.min(100, score));
             updateScoreDisplay('financial', financialScore);
+            saveToStorage();
         }
 
-        // Update Score Display
         function updateScoreDisplay(type, score) {
             const scoreEl = document.getElementById(type + 'Score');
             const progressEl = document.getElementById(type + 'Progress');
@@ -1346,64 +2379,274 @@
             else progressEl.classList.add('progress-red');
         }
 
-        // Check for Alerts
-        function checkForAlerts() {
-            const alertsContainer = document.getElementById('alertsContainer');
-            const now = new Date();
-            const [hours, minutes] = document.getElementById('currentTime').textContent.split(':').map(Number);
-            const currentMinutes = hours * 60 + minutes;
-
-            // Check for current task
-            const currentTask = scheduledTasks.find(t => 
-                !t.completed && 
-                t.startMinutes <= currentMinutes && 
-                t.endMinutes > currentMinutes &&
-                t.type !== 'wellness'
-            );
-
-            // Check for upcoming task
-            const upcomingTask = scheduledTasks.find(t => 
-                !t.completed && 
-                t.startMinutes > currentMinutes && 
-                t.startMinutes <= currentMinutes + 30 &&
-                t.type !== 'wellness'
-            );
-
-            let alertHTML = '';
-
-            if (currentTask) {
-                alertHTML += `
-                    <div class="alert alert-success">
-                        <span style="font-size: 1.5rem;">▶️</span>
-                        <div style="flex: 1;">
-                            <div style="font-weight: bold; font-size: 1.125rem;">Now: ${currentTask.title}</div>
-                            <div style="opacity: 0.9; font-size: 0.875rem;">${currentTask.location || ''} • Ends at ${formatTime(currentTask.endMinutes)}</div>
-                        </div>
-                        <button class="btn" style="background: white; color: #10b981;" onclick="toggleTaskComplete(${currentTask.id})">
-                            Complete
-                        </button>
-                    </div>
-                `;
-            } else if (upcomingTask) {
-                const minutesUntil = upcomingTask.startMinutes - currentMinutes;
-                alertHTML += `
-                    <div class="alert alert-warning">
-                        <span style="font-size: 1.5rem;">⚠️</span>
-                        <div style="flex: 1;">
-                            <div style="font-weight: bold; font-size: 1.125rem;">Starting Soon: ${upcomingTask.title}</div>
-                            <div style="opacity: 0.9; font-size: 0.875rem;">${upcomingTask.scheduledTime} • ${upcomingTask.location || ''}</div>
-                        </div>
-                        <div style="background: white; color: #f59e0b; padding: 0.5rem 1rem; border-radius: 0.5rem; font-weight: bold;">
-                            ${minutesUntil} min
-                        </div>
-                    </div>
-                `;
+        // ===== POMODORO TIMER =====
+        function startPomodoro() {
+            if (!pomodoroRunning) {
+                pomodoroRunning = true;
+                pomodoroInterval = setInterval(() => {
+                    pomodoroTime--;
+                    updatePomodoroDisplay();
+                    
+                    if (pomodoroTime <= 0) {
+                        pausePomodoro();
+                        if (pomodoroMode === 'work') {
+                            showNotification('Work session complete! Take a 5-minute break.', 'success');
+                            pomodoroMode = 'break';
+                            pomodoroTime = 5 * 60;
+                        } else {
+                            showNotification('Break complete! Ready for another work session?', 'success');
+                            pomodoroMode = 'work';
+                            pomodoroTime = 25 * 60;
+                        }
+                        updatePomodoroDisplay();
+                    }
+                }, 1000);
             }
-
-            alertsContainer.innerHTML = alertHTML;
         }
 
-        // Get Recommendations
+        function pausePomodoro() {
+            pomodoroRunning = false;
+            if (pomodoroInterval) {
+                clearInterval(pomodoroInterval);
+                pomodoroInterval = null;
+            }
+        }
+
+        function resetPomodoro() {
+            pausePomodoro();
+            pomodoroMode = 'work';
+            pomodoroTime = 25 * 60;
+            updatePomodoroDisplay();
+        }
+
+        function updatePomodoroDisplay() {
+            const minutes = Math.floor(pomodoroTime / 60);
+            const seconds = pomodoroTime % 60;
+            document.getElementById('pomodoroDisplay').textContent = 
+                `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            
+            const status = pomodoroMode === 'work' ? '💼 Focus Time' : '☕ Break Time';
+            document.getElementById('pomodoroStatus').textContent = pomodoroRunning ? `${status} - Running...` : `${status} - Paused`;
+        }
+
+        // ===== HABITS =====
+        function addHabit() {
+            const name = document.getElementById('habitName').value;
+            const goal = document.getElementById('habitGoal').value;
+
+            if (!name) {
+                showNotification('Please enter a habit name', 'warning');
+                return;
+            }
+
+            const habit = {
+                id: Date.now(),
+                name,
+                goal,
+                streak: 0,
+                lastCompleted: null,
+                completions: []
+            };
+
+            habits.push(habit);
+            document.getElementById('habitName').value = '';
+            toggleForm('habitForm');
+            
+            saveToStorage();
+            renderHabits();
+            showNotification('Habit added!', 'success');
+        }
+
+        function renderHabits() {
+            const habitList = document.getElementById('habitList');
+
+            if (habits.length === 0) {
+                habitList.innerHTML = '<p style="color: #9ca3af; text-align: center; padding: 2rem;">No habits yet. Add one to start building positive routines!</p>';
+                return;
+            }
+
+            habitList.innerHTML = habits.map(habit => {
+                const today = new Date().toISOString().split('T')[0];
+                const completedToday = habit.lastCompleted === today;
+
+                return `
+                    <div class="habit-item">
+                        <div class="habit-info">
+                            <h4>${habit.name}</h4>
+                            <div class="habit-streak">🔥 ${habit.streak} day streak</div>
+                        </div>
+                        <div class="checkbox-container" onclick="toggleHabit(${habit.id})">
+                            <div class="custom-checkbox ${completedToday ? 'checked' : ''}" style="width: 2rem; height: 2rem;">
+                                ${completedToday ? '✓' : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleHabit(habitId) {
+            const habit = habits.find(h => h.id === habitId);
+            if (!habit) return;
+
+            const today = new Date().toISOString().split('T')[0];
+            
+            if (habit.lastCompleted === today) {
+                // Uncomplete
+                habit.lastCompleted = null;
+                habit.streak = Math.max(0, habit.streak - 1);
+            } else {
+                // Complete
+                habit.lastCompleted = today;
+                habit.streak++;
+                habit.completions.push(today);
+                showNotification(`Great job! 🔥 ${habit.streak} day streak!`, 'success');
+            }
+
+            saveToStorage();
+            renderHabits();
+            calculateHabitStreak();
+        }
+
+        function calculateHabitStreak() {
+            const totalStreak = habits.reduce((sum, h) => sum + h.streak, 0);
+            const avgStreak = habits.length > 0 ? Math.round(totalStreak / habits.length) : 0;
+            
+            document.getElementById('habitStreak').textContent = `${avgStreak} days`;
+            document.getElementById('habitProgress').style.width = `${Math.min(100, avgStreak * 5)}%`;
+        }
+
+        // ===== CALENDAR =====
+        function renderCalendar() {
+            const calendarGrid = document.getElementById('calendarGrid');
+            const today = new Date();
+            const startDate = new Date(today);
+            startDate.setDate(today.getDate() + (calendarWeekOffset * 7));
+
+            const days = [];
+            for (let i = 0; i < 7; i++) {
+                const date = new Date(startDate);
+                date.setDate(startDate.getDate() + i);
+                days.push(date);
+            }
+
+            calendarGrid.innerHTML = days.map(date => {
+                const dateStr = date.toISOString().split('T')[0];
+                const isToday = dateStr === today.toISOString().split('T')[0];
+                const dayTasks = tasks.filter(t => t.createdDate === dateStr);
+                const dayExpenses = expenses.filter(e => e.dueDate === dateStr);
+
+                return `
+                    <div class="calendar-day ${isToday ? 'today' : ''}" onclick="viewDayDetails('${dateStr}')">
+                        <div class="calendar-day-number">${date.getDate()}</div>
+                        <div style="font-size: 0.75rem; color: #6b7280; margin-bottom: 0.25rem;">
+                            ${date.toLocaleDateString('en-US', { weekday: 'short' })}
+                        </div>
+                        <div class="calendar-task-count">
+                            ${dayTasks.length} task${dayTasks.length !== 1 ? 's' : ''}
+                        </div>
+                        <div class="calendar-task-count">
+                            ₦${dayExpenses.reduce((sum, e) => sum + e.amount, 0).toLocaleString()}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function previousWeek() {
+            calendarWeekOffset--;
+            renderCalendar();
+        }
+
+        function nextWeek() {
+            calendarWeekOffset++;
+            renderCalendar();
+        }
+
+        function viewDayDetails(dateStr) {
+            // Could implement a detailed day view modal here
+            showNotification(`Viewing details for ${new Date(dateStr).toLocaleDateString()}`, 'success');
+        }
+
+        // ===== HISTORY =====
+        function renderHistory() {
+            renderTaskHistory();
+            renderExpenseHistory();
+        }
+
+        function renderTaskHistory() {
+            const historyDiv = document.getElementById('taskHistory');
+            const dates = Object.keys(history.tasks).sort().reverse().slice(0, 7);
+
+            if (dates.length === 0) {
+                historyDiv.innerHTML = '<p style="color: #9ca3af; text-align: center; padding: 2rem;">No task history yet</p>';
+                return;
+            }
+
+            historyDiv.innerHTML = dates.map(date => {
+                const dayTasks = history.tasks[date];
+                return `
+                    <div class="history-item">
+                        <div class="history-date">${new Date(date).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}</div>
+                        <div class="history-summary">
+                            ✓ Completed ${dayTasks.length} task${dayTasks.length !== 1 ? 's' : ''}
+                        </div>
+                        <div style="margin-top: 0.5rem;">
+                            ${dayTasks.map(t => `<div style="font-size: 0.875rem; color: #6b7280;">• ${t.title}</div>`).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderExpenseHistory() {
+            const historyDiv = document.getElementById('expenseHistory');
+            const dates = Object.keys(history.expenses).sort().reverse().slice(0, 7);
+
+            if (dates.length === 0) {
+                historyDiv.innerHTML = '<p style="color: #9ca3af; text-align: center; padding: 2rem;">No expense history yet</p>';
+                return;
+            }
+
+            historyDiv.innerHTML = dates.map(date => {
+                const dayExpenses = history.expenses[date];
+                const total = dayExpenses.reduce((sum, e) => sum + e.amount, 0);
+                return `
+                    <div class="history-item">
+                        <div class="history-date">${new Date(date).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}</div>
+                        <div class="history-summary">
+                            💰 Paid ₦${total.toLocaleString()} (${dayExpenses.length} expense${dayExpenses.length !== 1 ? 's' : ''})
+                        </div>
+                        <div style="margin-top: 0.5rem;">
+                            ${dayExpenses.map(e => `<div style="font-size: 0.875rem; color: #6b7280;">• ${e.title}: ₦${e.amount.toLocaleString()}</div>`).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ===== INSIGHTS =====
+        function renderRecommendations() {
+            const recommendations = getFinancialRecommendations();
+            const container = document.getElementById('recommendationsList');
+
+            if (recommendations.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #9ca3af; padding: 2rem;">No recommendations at this time. Great job managing your finances!</p>';
+                return;
+            }
+
+            container.innerHTML = `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">${
+                recommendations.map(rec => `
+                    <div class="item ${rec.type === 'urgent' ? 'item-overdue' : rec.type === 'warning' ? 'priority-high' : rec.type === 'success' ? 'priority-low' : 'priority-medium'}" style="border-width: 2px;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">${rec.icon}</div>
+                        <div style="font-weight: bold; font-size: 1.125rem; margin-bottom: 0.5rem;">${rec.title}</div>
+                        <div style="color: #4b5563; font-size: 0.875rem; margin-bottom: 0.75rem;">${rec.description}</div>
+                        <button class="btn btn-primary btn-small">${rec.action}</button>
+                    </div>
+                `).join('')
+            }</div>`;
+        }
+
         function getFinancialRecommendations() {
             const recommendations = [];
             const income = parseFloat(document.getElementById('monthlyIncome').value) || 0;
@@ -1449,7 +2692,7 @@
                     type: 'success',
                     icon: '🐷',
                     title: 'Savings Goal Achievable',
-                    description: `Great! You can save $${savingsGoal} this month and still cover all expenses.`,
+                    description: `Great! You can save ₦${savingsGoal.toLocaleString()} this month and still cover all expenses.`,
                     action: 'Auto-Save'
                 });
             }
@@ -1461,49 +2704,45 @@
                     type: 'info',
                     icon: '💼',
                     title: 'Debt Repayment Strategy',
-                    description: `You have $${totalDebt.toFixed(2)} in debt payments. Consider the avalanche method: pay high-interest debts first.`,
+                    description: `You have ₦${totalDebt.toLocaleString()} in debt payments. Consider the avalanche method: pay high-interest debts first.`,
                     action: 'Learn More'
-                });
-            }
-
-            if (remaining > savingsGoal + 500) {
-                recommendations.push({
-                    type: 'success',
-                    icon: '📈',
-                    title: 'Extra Budget Available',
-                    description: `You have $${(remaining - savingsGoal).toFixed(0)} extra after expenses and savings. Consider investing or building emergency fund.`,
-                    action: 'Explore Options'
                 });
             }
 
             return recommendations;
         }
 
-        // Render Recommendations
-        function renderRecommendations() {
-            const recommendations = getFinancialRecommendations();
-            const container = document.getElementById('recommendationsList');
-
-            if (recommendations.length === 0) {
-                container.innerHTML = '<p style="text-align: center; color: #9ca3af; padding: 2rem;">No recommendations at this time. Great job managing your finances!</p>';
-                return;
+        function renderSpendingChart() {
+            const chartDiv = document.getElementById('spendingChart');
+            const last7Days = [];
+            const today = new Date();
+            
+            for (let i = 6; i >= 0; i--) {
+                const date = new Date(today);
+                date.setDate(today.getDate() - i);
+                const dateStr = date.toISOString().split('T')[0];
+                
+                const dayExpenses = history.expenses[dateStr] || [];
+                const total = dayExpenses.reduce((sum, e) => sum + e.amount, 0);
+                
+                last7Days.push({
+                    label: date.toLocaleDateString('en-US', { weekday: 'short' }),
+                    value: total
+                });
             }
 
-            container.innerHTML = recommendations.map(rec => `
-                <div class="recommendation-card rec-${rec.type}">
-                    <div class="rec-header">
-                        <span class="rec-icon">${rec.icon}</span>
-                        <div style="flex: 1;">
-                            <div class="rec-title">${rec.title}</div>
-                            <div class="rec-description">${rec.description}</div>
-                            <button class="rec-action">${rec.action}</button>
-                        </div>
+            const maxValue = Math.max(...last7Days.map(d => d.value), 1);
+
+            chartDiv.innerHTML = last7Days.map(day => `
+                <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                    <div class="bar" style="height: ${(day.value / maxValue) * 100}%;">
+                        ${day.value > 0 ? '₦' + (day.value / 1000).toFixed(0) + 'k' : ''}
                     </div>
+                    <div class="bar-label">${day.label}</div>
                 </div>
             `).join('');
         }
 
-        // Render Spending Breakdown
         function renderSpendingBreakdown() {
             const totalExpenses = expenses.filter(e => !e.paid).reduce((sum, e) => sum + e.amount, 0);
             const byCategory = {};
@@ -1519,6 +2758,16 @@
                 return;
             }
 
+            const categoryIcons = {
+                church: '⛪',
+                business: '💼',
+                personal: '🏠',
+                debt: '💳',
+                purchase: '🛒',
+                family: '👨‍👩‍👧‍👦',
+                savings: '🐷'
+            };
+
             const categoryColors = {
                 church: '#9333ea',
                 business: '#3b82f6',
@@ -1532,24 +2781,261 @@
             container.innerHTML = Object.entries(byCategory).map(([category, amount]) => {
                 const percentage = (amount / totalExpenses) * 100;
                 return `
-                    <div class="spending-item">
-                        <div class="spending-header">
-                            <div class="spending-label">
+                    <div style="margin-bottom: 1rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem; font-weight: 600;">
                                 <span>${categoryIcons[category]}</span>
                                 <span style="text-transform: capitalize;">${category}</span>
                             </div>
-                            <span style="font-weight: bold;">$${amount.toFixed(2)}</span>
+                            <span style="font-weight: bold;">₦${amount.toLocaleString()}</span>
                         </div>
                         <div class="progress-bar">
                             <div class="progress-fill" style="width: ${percentage}%; background: ${categoryColors[category]};"></div>
                         </div>
-                        <div class="spending-percentage">${percentage.toFixed(1)}% of total expenses</div>
+                        <div style="font-size: 0.875rem; color: #6b7280; margin-top: 0.25rem;">${percentage.toFixed(1)}% of total expenses</div>
                     </div>
                 `;
             }).join('');
         }
 
-        // Utility: Format Time
+        // ===== NOTIFICATIONS =====
+        function showNotification(message, type = 'success') {
+            const panel = document.getElementById('notificationPanel');
+            const id = Date.now();
+            
+            const notif = document.createElement('div');
+            notif.className = 'notification';
+            notif.id = `notif-${id}`;
+            notif.innerHTML = `
+                <div class="notification-header">
+                    <div class="notification-title">${type === 'success' ? '✅' : type === 'warning' ? '⚠️' : '❌'} ${type.toUpperCase()}</div>
+                    <button class="notification-close" onclick="closeNotification(${id})">×</button>
+                </div>
+                <div class="notification-body">${message}</div>
+            `;
+            
+            panel.appendChild(notif);
+            
+            setTimeout(() => {
+                closeNotification(id);
+            }, 5000);
+        }
+
+        function closeNotification(id) {
+            const notif = document.getElementById(`notif-${id}`);
+            if (notif) {
+                notif.style.animation = 'slideOut 0.3s';
+                setTimeout(() => notif.remove(), 300);
+            }
+        }
+
+        // ===== ALERTS =====
+        function checkForAlerts() {
+            const alertsContainer = document.getElementById('alertsContainer');
+            const now = new Date();
+            const [hours, minutes] = document.getElementById('currentTime').textContent.split(':').map(Number);
+            const currentMinutes = hours * 60 + minutes;
+
+            const currentTask = scheduledTasks.find(t => 
+                !t.completed && 
+                t.startMinutes <= currentMinutes && 
+                t.endMinutes > currentMinutes &&
+                t.type !== 'wellness'
+            );
+
+            const upcomingTask = scheduledTasks.find(t => 
+                !t.completed && 
+                t.startMinutes > currentMinutes && 
+                t.startMinutes <= currentMinutes + 30 &&
+                t.type !== 'wellness'
+            );
+
+            let alertHTML = '';
+
+            if (currentTask) {
+                alertHTML += `
+                    <div class="alert alert-success">
+                        <span style="font-size: 1.5rem;">▶️</span>
+                        <div style="flex: 1;">
+                            <div style="font-weight: bold; font-size: 1.125rem;">Now: ${currentTask.title}</div>
+                            <div style="opacity: 0.9; font-size: 0.875rem;">${currentTask.location || ''} • Ends at ${formatTime(currentTask.endMinutes)}</div>
+                        </div>
+                        <button class="btn" style="background: white; color: #10b981;" onclick="toggleTaskComplete(${currentTask.id})">
+                            Complete
+                        </button>
+                    </div>
+                `;
+            } else if (upcomingTask) {
+                const minutesUntil = upcomingTask.startMinutes - currentMinutes;
+                alertHTML += `
+                    <div class="alert alert-warning">
+                        <span style="font-size: 1.5rem;">⚠️</span>
+                        <div style="flex: 1;">
+                            <div style="font-weight: bold; font-size: 1.125rem;">Starting Soon: ${upcomingTask.title}</div>
+                            <div style="opacity: 0.9; font-size: 0.875rem;">${upcomingTask.scheduledTime} • ${upcomingTask.location || ''}</div>
+                        </div>
+                        <div style="background: white; color: #f59e0b; padding: 0.5rem 1rem; border-radius: 0.5rem; font-weight: bold;">
+                            ${minutesUntil} min
+                        </div>
+                    </div>
+                `;
+            }
+
+            alertsContainer.innerHTML = alertHTML;
+        }
+
+        // ===== OVERDUE MANAGEMENT =====
+        function checkOverdueItems() {
+            const now = new Date();
+            const [hours, minutes] = document.getElementById('currentTime').textContent.split(':').map(Number);
+            const currentMinutes = hours * 60 + minutes;
+
+            // Check tasks
+            const overdueTasks = scheduledTasks.filter(t => 
+                !t.completed && 
+                t.endMinutes < currentMinutes &&
+                t.type !== 'wellness'
+            );
+
+            overdueTasks.forEach(task => {
+                if (!task.notified) {
+                    task.notified = true;
+                    currentOverdueTask = task;
+                    showOverdueTaskNotification(task);
+                }
+            });
+
+            // Check expenses
+            const today = new Date().toISOString().split('T')[0];
+            const overdueExpenses = expenses.filter(e => !e.paid && e.dueDate < today);
+            
+            overdueExpenses.forEach(expense => {
+                if (!expense.notified) {
+                    expense.notified = true;
+                    showNotification(`Overdue: ${expense.title} (₦${expense.amount.toLocaleString()})`, 'warning');
+                }
+            });
+        }
+
+        function showOverdueTaskNotification(task) {
+            document.getElementById('overdueTaskMessage').textContent = 
+                `The task "${task.title}" was scheduled for ${task.scheduledTime} but wasn't completed. What would you like to do?`;
+            showModal('overdueTaskModal');
+        }
+
+        function rescheduleTask() {
+            if (!currentOverdueTask) return;
+            
+            const newTime = prompt('Enter new time (HH:MM):', '');
+            if (newTime) {
+                const task = tasks.find(t => t.id === currentOverdueTask.id);
+                if (task && task.type === 'fixed') {
+                    task.time = newTime;
+                    saveToStorage();
+                    scheduleTasksIntelligently();
+                    showNotification('Task rescheduled!', 'success');
+                }
+            }
+            closeModal('overdueTaskModal');
+            currentOverdueTask = null;
+        }
+
+        function moveToNextDay() {
+            if (!currentOverdueTask) return;
+            
+            const task = tasks.find(t => t.id === currentOverdueTask.id);
+            if (task) {
+                const tomorrow = new Date();
+                tomorrow.setDate(tomorrow.getDate() + 1);
+                task.createdDate = tomorrow.toISOString().split('T')[0];
+                saveToStorage();
+                renderTasks();
+                scheduleTasksIntelligently();
+                showNotification('Task moved to tomorrow!', 'success');
+            }
+            closeModal('overdueTaskModal');
+            currentOverdueTask = null;
+        }
+
+        function deleteOverdueTask() {
+            if (!currentOverdueTask) return;
+            
+            if (confirm('Are you sure you want to delete this task?')) {
+                tasks = tasks.filter(t => t.id !== currentOverdueTask.id);
+                saveToStorage();
+                renderTasks();
+                scheduleTasksIntelligently();
+                showNotification('Task deleted', 'success');
+            }
+            closeModal('overdueTaskModal');
+            currentOverdueTask = null;
+        }
+
+        // ===== END OF DAY =====
+        function endOfDayReset() {
+            // Archive completed tasks
+            const today = new Date().toISOString().split('T')[0];
+            const completedToday = tasks.filter(t => t.completed && t.createdDate === today);
+            
+            if (!history.tasks[today]) {
+                history.tasks[today] = [];
+            }
+            history.tasks[today].push(...completedToday);
+
+            // Remove completed tasks
+            tasks = tasks.filter(t => !t.completed);
+
+            // Handle recurring tasks
+            tasks.forEach(task => {
+                if (task.recurring !== 'none') {
+                    const newTask = {...task};
+                    newTask.id = Date.now() + Math.random();
+                    newTask.completed = false;
+                    
+                    const tomorrow = new Date();
+                    tomorrow.setDate(tomorrow.getDate() + 1);
+                    
+                    if (task.recurring === 'daily') {
+                        newTask.createdDate = tomorrow.toISOString().split('T')[0];
+                        tasks.push(newTask);
+                    }
+                }
+            });
+
+            // Archive paid expenses
+            const paidToday = expenses.filter(e => e.paid && e.dueDate === today);
+            if (!history.expenses[today]) {
+                history.expenses[today] = [];
+            }
+            history.expenses[today].push(...paidToday);
+
+            expenses = expenses.filter(e => !e.paid);
+
+            // Handle recurring expenses
+            expenses.forEach(expense => {
+                if (expense.recurring !== 'none') {
+                    const newExpense = {...expense};
+                    newExpense.id = Date.now() + Math.random();
+                    newExpense.paid = false;
+                    
+                    const nextDue = new Date(expense.dueDate);
+                    if (expense.recurring === 'weekly') {
+                        nextDue.setDate(nextDue.getDate() + 7);
+                    } else if (expense.recurring === 'monthly') {
+                        nextDue.setMonth(nextDue.getMonth() + 1);
+                    } else if (expense.recurring === 'yearly') {
+                        nextDue.setFullYear(nextDue.getFullYear() + 1);
+                    }
+                    newExpense.dueDate = nextDue.toISOString().split('T')[0];
+                    expenses.push(newExpense);
+                }
+            });
+
+            saveToStorage();
+            showNotification('New day started! Your data has been archived.', 'success');
+        }
+
+        // ===== UTILITIES =====
         function formatTime(minutes) {
             const hours = Math.floor(minutes / 60);
             const mins = minutes % 60;
